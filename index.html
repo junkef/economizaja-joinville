@@ -856,6 +856,32 @@
         .replace(/'/g, '&#39;');
     }
 
+    function normalizarTexto(str) {
+      return String(str ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function produtoBateComTermoFiltro(produto, termoFiltro) {
+      if (!termoFiltro || termoFiltro === 'Todos') return true;
+      const termoNorm = normalizarTexto(termoFiltro);
+      const alvoNorm = normalizarTexto(`${produto.produto || ''} ${produto.marca || ''}`);
+
+      // Ignora termos de volume/peso ou conectores muito curtos na verificação textual do título
+      const ignorar = new Set(['de', 'da', 'do', 'com', 'em', 'para', 'tipo', '1l', '1kg', '5kg', '500g', '900ml']);
+      const palavras = termoNorm
+        .split(/\s+/)
+        .filter((p) => p.length >= 2 && !ignorar.has(p));
+
+      if (palavras.length === 0) {
+        return alvoNorm.includes(termoNorm);
+      }
+
+      return palavras.every((palavra) => alvoNorm.includes(palavra));
+    }
+
     function capitalizarTermo(termo) {
       if (!termo) return '';
       return termo.charAt(0).toUpperCase() + termo.slice(1);
@@ -1287,10 +1313,13 @@
 
       let filtrados = state.produtos.filter((p) => {
         if (state.filtroMercado !== 'Todos' && p.mercado !== state.filtroMercado) return false;
-        if (state.filtroTermo !== 'Todos' && p.termo_busca !== state.filtroTermo) return false;
+        if (state.filtroTermo !== 'Todos') {
+          if (p.termo_busca !== state.filtroTermo) return false;
+          if (!produtoBateComTermoFiltro(p, state.filtroTermo)) return false;
+        }
         if (state.busca) {
-          const texto = `${p.produto} ${p.marca} ${p.termo_busca} ${p.ean} ${p.mercado}`.toLowerCase();
-          if (!texto.includes(state.busca)) return false;
+          const texto = normalizarTexto(`${p.produto} ${p.marca} ${p.termo_busca} ${p.ean} ${p.mercado}`);
+          if (!texto.includes(normalizarTexto(state.busca))) return false;
         }
         return true;
       });
@@ -1580,7 +1609,7 @@
 
           if (itemLista.tipo === 'generico') {
             const candidatos = produtosDoMercado
-              .filter((p) => p.termo_busca === itemLista.termo_busca)
+              .filter((p) => p.termo_busca === itemLista.termo_busca && produtoBateComTermoFiltro(p, itemLista.termo_busca))
               .sort((a, b) => a.preco - b.preco);
             if (candidatos.length > 0) {
               produtoMatch = candidatos[0];
@@ -1607,7 +1636,7 @@
             }
             if (!produtoMatch && itemLista.termo_busca) {
               const similares = produtosDoMercado
-                .filter((p) => p.termo_busca === itemLista.termo_busca)
+                .filter((p) => p.termo_busca === itemLista.termo_busca && produtoBateComTermoFiltro(p, itemLista.termo_busca))
                 .sort((a, b) => a.preco - b.preco);
               if (similares.length > 0) {
                 produtoMatch = similares[0];
