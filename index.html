@@ -766,12 +766,10 @@
     const SUPABASE_KEY = 'sb_publishable_SouCTuFqj0NaFnjqBtbdYA_kfa-F-2S';
     const STORAGE_KEY_LISTA = 'economizaja_joinville_lista_v1';
 
-    // Esquema estilo Uber/99 em Joinville: tarifa base + valor por km de rota
     const TARIFA_BASE_ENTREGA = 4.50;
     const PRECO_POR_KM_ROTA = 1.65;
     const FRETE_MINIMO_ENTREGA = 6.50;
 
-    // Pontos de referência de Joinville (SC)
     const PONTO_PADRAO_JOINVILLE = {
       lat: -26.3044,
       lon: -48.8487,
@@ -817,7 +815,7 @@
       lista: [],
       mercadosExpandidos: {},
       localizacaoUsuario: { ...PONTO_PADRAO_JOINVILLE, cep: '' },
-      rotasPorMercado: {}, // { [mercado]: { km, minutos, valorEntrega, fonte } }
+      rotasPorMercado: {},
       pagamento: {
         entregaModo: 'retirada',
         canal: 'app',
@@ -900,9 +898,6 @@
       }, 2500);
     }
 
-    // =========================================================================
-    // ROTA & ENTREGA ESTILO UBER / 99 (JOINVILLE)
-    // =========================================================================
     function distanciaHaversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371;
       const toRad = (g) => (g * Math.PI) / 180;
@@ -936,7 +931,6 @@
           fonte: 'rota',
         };
       } catch (e) {
-        // Fallback: distância em linha reta * 1.32 para aproximar traçado urbano
         const kmEstimado = Number((distanciaHaversineKm(origem.lat, origem.lon, destino.lat, destino.lon) * 1.32).toFixed(1));
         const minutosEstimados = Math.max(8, Math.round(kmEstimado * 3.2));
         return {
@@ -948,7 +942,7 @@
       }
     }
 
-    async function atualizarRotasTodosMercados() {
+    async function atualizarRotasTodosMercados(ativarEntrega = false) {
       const origem = state.localizacaoUsuario;
       const entradas = await Promise.all(
         MERCADOS_PADRAO.map(async (mercado) => {
@@ -958,6 +952,9 @@
         })
       );
       state.rotasPorMercado = Object.fromEntries(entradas);
+      if (ativarEntrega) {
+        state.pagamento.entregaModo = 'entrega';
+      }
       if (state.lista.length > 0 && state.produtos.length > 0) {
         renderizarListaEComparacao();
       }
@@ -973,8 +970,8 @@
         state.localizacaoUsuario = { ...PONTO_PADRAO_JOINVILLE, cep: '' };
         badge.textContent = 'CEP padrão Joinville (Centro)';
         desc.textContent = `Ponto atual: ${PONTO_PADRAO_JOINVILLE.label}`;
-        await atualizarRotasTodosMercados();
-        mostrarToast('Rota recalculada a partir do Centro de Joinville.');
+        await atualizarRotasTodosMercados(true);
+        mostrarToast('Rota calculada e taxa de entrega aplicada ao total!');
         return;
       }
 
@@ -1021,7 +1018,6 @@
           badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 self-start sm:self-auto';
           badge.textContent = 'Endereço localizado';
         } else {
-          // Aproximação por região de Joinville caso Nominatim não retorne o CEP exato
           const prefixo = cepRaw.slice(0, 5);
           const ajustesRegiao = {
             '89201': { lat: -26.3044, lon: -48.8487, bairro: 'Centro' },
@@ -1055,13 +1051,13 @@
       }
 
       desc.textContent = `Ponto atual: ${state.localizacaoUsuario.label}`;
-      await atualizarRotasTodosMercados();
-      mostrarToast('Taxa de entrega calculada até os mercados de Joinville!');
+      await atualizarRotasTodosMercados(true);
+      mostrarToast('Rota calculada e taxa de entrega aplicada ao total!');
     }
 
-    function obterEntregaAtiva(comp) {
-      if (state.pagamento.entregaModo !== 'entrega') {
-        return { valor: 0, detalhe: 'Retirada na loja (sem taxa de entrega)' };
+    function obterEntregaPorRota(comp) {
+      if (!comp) {
+        return { valor: FRETE_MINIMO_ENTREGA, detalhe: 'Rota por km até o destino' };
       }
       if (state.modoSelecaoCesta === 'mista') {
         const soma = comp.roteiroOrdenado.reduce((acc, grupo) => {
@@ -1088,9 +1084,14 @@
       };
     }
 
-    // =========================================================================
-    // SUPABASE
-    // =========================================================================
+    function obterEntregaAtiva(comp) {
+      const infoRota = obterEntregaPorRota(comp);
+      if (state.pagamento.entregaModo !== 'entrega') {
+        return { valor: 0, valorRota: infoRota.valor, detalhe: 'Retirada na loja (sem taxa de entrega)' };
+      }
+      return { valor: infoRota.valor, valorRota: infoRota.valor, detalhe: infoRota.detalhe };
+    }
+
     async function carregarDadosSupabase() {
       const stateLoading = document.getElementById('state-loading');
       const stateError = document.getElementById('state-error');
@@ -1187,7 +1188,7 @@
         aplicarFiltrosCatalogo();
         renderizarListaEComparacao();
         trocarAba(state.abaAtiva);
-        atualizarRotasTodosMercados();
+        atualizarRotasTodosMercados(false);
       } catch (erro) {
         console.error('Erro ao carregar Supabase:', erro);
         statusDot.className = 'w-2 h-2 rounded-full bg-red-500';
@@ -2002,11 +2003,18 @@
     }
 
     function calcularTotaisPagamento(subtotal, comp) {
-      const entregaInfo = comp ? obterEntregaAtiva(comp) : { valor: 0, detalhe: '' };
+      const entregaInfo = obterEntregaAtiva(comp);
       const taxaEntrega = entregaInfo.valor;
       const desconto = state.pagamento.cupomAplicado ? subtotal * 0.1 : 0;
       const total = Math.max(0, subtotal + taxaEntrega - desconto);
-      return { subtotal, taxaEntrega, detalheEntrega: entregaInfo.detalhe, desconto, total };
+      return {
+        subtotal,
+        taxaEntrega,
+        valorRota: entregaInfo.valorRota,
+        detalheEntrega: entregaInfo.detalhe,
+        desconto,
+        total,
+      };
     }
 
     function atualizarResumoPagamentoExterno(comp) {
@@ -2056,20 +2064,11 @@
     function renderizarModalPagamento() {
       const comp = state.lista.length > 0 ? calcularComparacao() : null;
       const subtotal = comp ? obterSubtotalAtivo(comp) : 0;
-      const { taxaEntrega, detalheEntrega, desconto, total } = calcularTotaisPagamento(subtotal, comp);
+      const { taxaEntrega, valorRota, detalheEntrega, desconto, total } = calcularTotaisPagamento(subtotal, comp);
 
-      const previewEntrega = comp
-        ? obterEntregaAtiva({
-            ...comp,
-          })
-        : { valor: FRETE_MINIMO_ENTREGA, detalhe: 'Rota por km até o destino' };
-
-      const valorEntregaExibido =
-        state.pagamento.entregaModo === 'entrega' ? taxaEntrega : previewEntrega.valor;
-      document.getElementById('modal-entrega-preco-tag').textContent =
-        `+ ${formatarMoeda(valorEntregaExibido)}`;
+      document.getElementById('modal-entrega-preco-tag').textContent = `+ ${formatarMoeda(valorRota)}`;
       document.getElementById('modal-entrega-rota-sub').textContent =
-        state.pagamento.entregaModo === 'entrega' ? detalheEntrega : 'Rota por km até o destino';
+        comp ? obterEntregaPorRota(comp).detalhe : 'Rota por km até o destino';
 
       document
         .getElementById('aviso-entrega-mista')
@@ -2322,6 +2321,9 @@
         btn.addEventListener('click', () => {
           state.pagamento.entregaModo = btn.dataset.entrega;
           renderizarModalPagamento();
+          if (state.lista.length > 0 && state.produtos.length > 0) {
+            renderizarListaEComparacao();
+          }
         });
       });
 
