@@ -143,7 +143,6 @@
     <!-- ABA 1: MINHA LISTA & COMPARADOR INTELIGENTE               -->
     <!-- ========================================================= -->
     <section id="view-comparar" class="hidden space-y-6">
-      <!-- Banner -->
       <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm mb-2">
@@ -152,7 +151,7 @@
           </span>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Descubra onde sua compra sai mais barata</h2>
           <p class="text-sm text-emerald-50 mt-1 max-w-2xl">
-            Escolha entre comprar em um único mercado ou montar a <strong>Cesta Mista</strong> no menor preço de cada item, e simule o pagamento no estilo iFood.
+            Escolha entre comprar em um único mercado ou montar a <strong>Cesta Mista</strong> no menor preço de cada item, com cálculo transparente de subtotal e entrega.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -237,33 +236,55 @@
               <div id="card-cesta-mista" class="bg-white rounded-2xl p-5 shadow-sm transition"></div>
             </div>
 
-            <!-- Barra de Resumo de Pagamento & Checkout estilo iFood -->
-            <div id="barra-pagamento-resumo" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500">
-                    <i data-lucide="credit-card" class="w-4 h-4 text-emerald-600"></i>
-                    Pagamento Selecionado
-                  </span>
-                  <span id="resumo-entrega-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
-                    Entrega Joinville
-                  </span>
+            <!-- Barra Transparente de Pagamento & Entrega -->
+            <div id="barra-pagamento-resumo" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <i data-lucide="credit-card" class="w-4 h-4 text-emerald-600"></i>
+                      Pagamento &amp; Cálculo
+                    </span>
+                    <span id="resumo-entrega-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
+                      Retirada na Loja (Sem taxa)
+                    </span>
+                  </div>
+                  <p id="resumo-pagamento-texto" class="text-sm font-bold text-slate-900">Pix Instantâneo • Sem taxa ou juros</p>
                 </div>
-                <p id="resumo-pagamento-texto" class="text-sm font-bold text-slate-900">Pix Instantâneo • Aprovação imediata</p>
-                <p id="resumo-pagamento-sub" class="text-xs text-slate-500">Toque para alterar método, vale-alimentação ou troco</p>
+
+                <button
+                  id="btn-abrir-pagamento"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition active:scale-95 shrink-0"
+                >
+                  <i data-lucide="wallet" class="w-4 h-4"></i>
+                  <span>Escolher Pagamento</span>
+                </button>
               </div>
 
-              <button
-                id="btn-abrir-pagamento"
-                type="button"
-                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition active:scale-95 shrink-0"
-              >
-                <i data-lucide="wallet" class="w-4 h-4"></i>
-                <span>Escolher Pagamento</span>
-              </button>
+              <!-- Linha de transparência: Subtotal + Entrega + Desconto = Total -->
+              <div class="pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="bg-slate-50 rounded-xl p-2.5">
+                  <span class="text-slate-500 block">Subtotal itens</span>
+                  <strong id="resumo-calc-subtotal" class="text-slate-900 text-sm">R$ 0,00</strong>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5">
+                  <span class="text-slate-500 block">Taxa entrega</span>
+                  <strong id="resumo-calc-entrega" class="text-slate-900 text-sm">R$ 0,00</strong>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5">
+                  <span class="text-slate-500 block">Desconto cupom</span>
+                  <strong id="resumo-calc-desconto" class="text-emerald-700 text-sm">R$ 0,00</strong>
+                </div>
+                <div class="bg-emerald-50/80 border border-emerald-200/70 rounded-xl p-2.5">
+                  <span class="text-emerald-800 block font-semibold">Total final</span>
+                  <strong id="resumo-calc-total" class="text-emerald-800 text-sm font-extrabold">R$ 0,00</strong>
+                </div>
+              </div>
+              <p id="resumo-pagamento-sub" class="text-[11px] text-slate-500"></p>
             </div>
 
-            <!-- Painel Dinâmico: Roteiro da Cesta Mista (quando selecionada) -->
+            <!-- Painel Dinâmico: Roteiro da Cesta Mista -->
             <div id="painel-cesta-mista" class="hidden bg-white border-2 border-emerald-500 rounded-2xl p-5 shadow-sm space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
                 <div>
@@ -274,7 +295,7 @@
                   <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Onde comprar cada item para pagar menos</h3>
                 </div>
                 <span id="mista-total-pill" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold self-start sm:self-auto">
-                  Total: R$ 0,00
+                  Subtotal: R$ 0,00
                 </span>
               </div>
               <div id="roteiro-cesta-mista-lista" class="space-y-3"></div>
@@ -377,7 +398,6 @@
   <!-- ========================================================= -->
   <div id="modal-pagamento" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
-      <!-- Topo do Modal -->
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Checkout • Joinville, SC</span>
@@ -392,25 +412,10 @@
         </button>
       </div>
 
-      <!-- Corpo Rolável -->
       <div class="p-5 overflow-y-auto space-y-5 flex-1">
-        <!-- Recebimento: Entrega vs Retirada -->
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Como você prefere receber?</label>
           <div class="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              data-entrega="entrega"
-              class="btn-entrega-modo p-3 rounded-2xl border text-left transition"
-            >
-              <div class="flex items-center justify-between mb-1">
-                <i data-lucide="bike" class="w-4 h-4 text-emerald-600"></i>
-                <span class="text-[11px] font-bold text-slate-500">R$ 9,90</span>
-              </div>
-              <p class="text-xs font-bold text-slate-900">Entrega em Joinville</p>
-              <p class="text-[11px] text-slate-500">45–70 min</p>
-            </button>
-
             <button
               type="button"
               data-entrega="retirada"
@@ -423,10 +428,25 @@
               <p class="text-xs font-bold text-slate-900">Retirar na Loja</p>
               <p class="text-[11px] text-slate-500">Sem taxa extra</p>
             </button>
+
+            <button
+              type="button"
+              data-entrega="entrega"
+              class="btn-entrega-modo p-3 rounded-2xl border text-left transition"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <i data-lucide="bike" class="w-4 h-4 text-emerald-600"></i>
+                <span class="text-[11px] font-bold text-slate-500">+ R$ 9,90</span>
+              </div>
+              <p class="text-xs font-bold text-slate-900">Entrega em Joinville</p>
+              <p class="text-[11px] text-slate-500">Taxa opcional • 45–70 min</p>
+            </button>
           </div>
+          <p id="aviso-entrega-mista" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2">
+            Na <strong>Cesta Mista</strong> os itens ficam em mercados diferentes; a taxa exibida é apenas uma estimativa por entrega única.
+          </p>
         </div>
 
-        <!-- Abas estilo iFood: Pagar pelo App vs Pagar na Entrega -->
         <div>
           <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-3">
             <button
@@ -445,7 +465,6 @@
             </button>
           </div>
 
-          <!-- Opções: Pagar pelo App -->
           <div id="opcoes-canal-app" class="space-y-2">
             <button
               type="button"
@@ -458,10 +477,10 @@
                 </div>
                 <div>
                   <p class="text-sm font-bold text-slate-900">Pix Instantâneo</p>
-                  <p class="text-xs text-slate-500">QR Code e Copia e Cola • Aprovação imediata</p>
+                  <p class="text-xs text-slate-500">QR Code e Copia e Cola • Sem juros ou taxa do Pix</p>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Rápido</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Sem juros</span>
             </button>
 
             <button
@@ -516,7 +535,6 @@
             </button>
           </div>
 
-          <!-- Opções: Pagar na Entrega / Loja -->
           <div id="opcoes-canal-entrega" class="hidden space-y-2">
             <button
               type="button"
@@ -571,7 +589,6 @@
           </div>
         </div>
 
-        <!-- Campos Extras Condicionais por Método -->
         <div id="campo-extra-credito" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
           <label for="select-parcelas" class="block text-xs font-bold text-slate-700">Parcelamento sem juros</label>
           <select id="select-parcelas" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
@@ -602,7 +619,6 @@
           />
         </div>
 
-        <!-- Cupom de Desconto -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
           <label for="input-cupom" class="block text-xs font-bold text-slate-700 mb-1.5">Cupom promocional (teste: JOINVILLE10)</label>
           <div class="flex gap-2">
@@ -623,15 +639,14 @@
           <p id="cupom-feedback" class="text-xs mt-1.5 hidden"></p>
         </div>
 
-        <!-- Resumo Financeiro -->
         <div class="border-t border-slate-100 pt-4 space-y-1.5 text-sm">
           <div class="flex justify-between text-slate-600">
             <span id="checkout-label-subtotal">Subtotal da cesta</span>
             <span id="checkout-subtotal" class="font-semibold text-slate-900">R$ 0,00</span>
           </div>
           <div class="flex justify-between text-slate-600">
-            <span id="checkout-label-entrega">Taxa de entrega (Joinville)</span>
-            <span id="checkout-entrega" class="font-semibold text-slate-900">R$ 9,90</span>
+            <span id="checkout-label-entrega">Taxa de entrega</span>
+            <span id="checkout-entrega" class="font-semibold text-slate-900">R$ 0,00</span>
           </div>
           <div id="checkout-linha-desconto" class="hidden justify-between text-emerald-700 font-semibold">
             <span>Desconto do cupom (JOINVILLE10)</span>
@@ -643,7 +658,6 @@
           </div>
         </div>
 
-        <!-- Painel Gerado ao Confirmar (Pix Copia e Cola / Resumo) -->
         <div id="checkout-confirmado-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
           <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
@@ -680,7 +694,6 @@
         </div>
       </div>
 
-      <!-- Rodapé Fixo do Modal -->
       <div class="px-5 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-3">
         <div class="text-xs">
           <p class="text-slate-500">Total a pagar</p>
@@ -718,67 +731,20 @@
     const MERCADOS_PADRAO = ['Giassi', 'Bistek', 'Cooper', "Sam's Club"];
 
     const ESTILOS_MERCADO = {
-      'Giassi': {
-        badge: 'bg-blue-600 text-white',
-        soft: 'bg-blue-50 text-blue-700 border-blue-200',
-      },
-      'Bistek': {
-        badge: 'bg-red-600 text-white',
-        soft: 'bg-red-50 text-red-700 border-red-200',
-      },
-      'Cooper': {
-        badge: 'bg-green-600 text-white',
-        soft: 'bg-green-50 text-green-700 border-green-200',
-      },
-      "Sam's Club": {
-        badge: 'bg-indigo-600 text-white',
-        soft: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-      },
+      'Giassi': { badge: 'bg-blue-600 text-white' },
+      'Bistek': { badge: 'bg-red-600 text-white' },
+      'Cooper': { badge: 'bg-green-600 text-white' },
+      "Sam's Club": { badge: 'bg-indigo-600 text-white' },
     };
 
     const METODOS_INFO = {
-      pix: {
-        canal: 'app',
-        titulo: 'Pix Instantâneo',
-        curto: 'Pix • Aprovação imediata',
-        sub: 'QR Code e Copia e Cola disponível ao confirmar',
-      },
-      credito: {
-        canal: 'app',
-        titulo: 'Cartão de Crédito',
-        curto: 'Cartão de Crédito',
-        sub: 'Até 3x sem juros no app',
-      },
-      debito: {
-        canal: 'app',
-        titulo: 'Cartão de Débito Online',
-        curto: 'Débito Online',
-        sub: 'Pagamento direto via conta',
-      },
-      va_app: {
-        canal: 'app',
-        titulo: 'Vale-Alimentação (VA)',
-        curto: 'Vale-Alimentação (App)',
-        sub: 'Alelo, Pluxee, Ticket ou VR',
-      },
-      maquininha_credito: {
-        canal: 'entrega',
-        titulo: 'Cartão na Maquininha',
-        curto: 'Cartão na Maquininha',
-        sub: 'Crédito ou débito na entrega/retirada',
-      },
-      va_maquininha: {
-        canal: 'entrega',
-        titulo: 'VA na Maquininha',
-        curto: 'VA na Maquininha',
-        sub: 'Vale-alimentação na entrega/retirada',
-      },
-      dinheiro: {
-        canal: 'entrega',
-        titulo: 'Dinheiro em Espécie',
-        curto: 'Dinheiro',
-        sub: 'Pagamento em espécie na entrega/retirada',
-      },
+      pix: { canal: 'app', titulo: 'Pix Instantâneo' },
+      credito: { canal: 'app', titulo: 'Cartão de Crédito' },
+      debito: { canal: 'app', titulo: 'Cartão de Débito Online' },
+      va_app: { canal: 'app', titulo: 'Vale-Alimentação (VA)' },
+      maquininha_credito: { canal: 'entrega', titulo: 'Cartão na Maquininha' },
+      va_maquininha: { canal: 'entrega', titulo: 'VA na Maquininha' },
+      dinheiro: { canal: 'entrega', titulo: 'Dinheiro em Espécie' },
     };
 
     const state = {
@@ -786,7 +752,7 @@
       termosUnicos: [],
       ultimaAtualizacao: null,
       abaAtiva: 'comparar',
-      modoSelecaoCesta: 'vencedor', // 'vencedor' | 'mista'
+      modoSelecaoCesta: 'vencedor',
       filtroMercado: 'Todos',
       filtroTermo: 'Todos',
       ordenacao: 'preco_asc',
@@ -794,8 +760,8 @@
       lista: [],
       mercadosExpandidos: {},
       pagamento: {
-        entregaModo: 'entrega', // 'entrega' | 'retirada'
-        canal: 'app',           // 'app' | 'entrega'
+        entregaModo: 'retirada',
+        canal: 'app',
         metodo: 'pix',
         parcelas: '1',
         bandeiraVa: 'Alelo Alimentação',
@@ -839,12 +805,7 @@
     }
 
     function obterEstiloMercado(mercado) {
-      return (
-        ESTILOS_MERCADO[mercado] || {
-          badge: 'bg-slate-700 text-white',
-          soft: 'bg-slate-100 text-slate-700 border-slate-200',
-        }
-      );
+      return ESTILOS_MERCADO[mercado] || { badge: 'bg-slate-700 text-white' };
     }
 
     function calcularDescontoPercentual(preco, precoNormal) {
@@ -880,9 +841,6 @@
       }, 2500);
     }
 
-    // =========================================================================
-    // SUPABASE
-    // =========================================================================
     async function carregarDadosSupabase() {
       const stateLoading = document.getElementById('state-loading');
       const stateError = document.getElementById('state-error');
@@ -998,9 +956,6 @@
       }
     }
 
-    // =========================================================================
-    // NAVEGAÇÃO
-    // =========================================================================
     function trocarAba(aba) {
       state.abaAtiva = aba;
       const viewComparar = document.getElementById('view-comparar');
@@ -1027,9 +982,6 @@
       }
     }
 
-    // =========================================================================
-    // CATÁLOGO
-    // =========================================================================
     function renderizarFiltrosCatalogo() {
       const mercados = ['Todos', ...MERCADOS_PADRAO];
       const containerMercado = document.getElementById('filtros-mercado');
@@ -1225,9 +1177,6 @@
       lucide.createIcons({ nodes: [grid] });
     }
 
-    // =========================================================================
-    // LISTA E COMPARAÇÃO
-    // =========================================================================
     function carregarListaStorage() {
       try {
         const salvo = localStorage.getItem(STORAGE_KEY_LISTA);
@@ -1440,7 +1389,6 @@
         return a.total - b.total;
       });
 
-      // Cesta Mista + Roteiro por Mercado
       let totalCestaMista = 0;
       let encontradosMista = 0;
       const roteiroPorMercado = {};
@@ -1585,7 +1533,6 @@
       const vencedorSelecionado = state.modoSelecaoCesta === 'vencedor';
       const mistaSelecionada = state.modoSelecaoCesta === 'mista';
 
-      // Card Vencedor (clicável)
       const estiloVencedor = obterEstiloMercado(vencedor.mercado);
       const cardVencedor = document.getElementById('card-vencedor');
       cardVencedor.className = `bg-white rounded-2xl p-5 shadow-sm transition cursor-pointer select-none ${
@@ -1619,7 +1566,6 @@
         }
       `;
 
-      // Card Cesta Mista (clicável)
       const cardMista = document.getElementById('card-cesta-mista');
       cardMista.className = `bg-white rounded-2xl p-5 shadow-sm transition cursor-pointer select-none ${
         mistaSelecionada
@@ -1649,11 +1595,10 @@
         </div>
       `;
 
-      // Painel Roteiro da Cesta Mista
       const painelMista = document.getElementById('painel-cesta-mista');
       if (mistaSelecionada) {
         painelMista.classList.remove('hidden');
-        document.getElementById('mista-total-pill').textContent = `Total: ${formatarMoeda(totalCestaMista)}`;
+        document.getElementById('mista-total-pill').textContent = `Subtotal: ${formatarMoeda(totalCestaMista)}`;
         document.getElementById('roteiro-cesta-mista-lista').innerHTML = roteiroOrdenado
           .map((grupo) => {
             const estilo = obterEstiloMercado(grupo.mercado);
@@ -1687,7 +1632,6 @@
         painelMista.classList.add('hidden');
       }
 
-      // Ranking Detalhado por Mercado
       const rankingContainer = document.getElementById('ranking-mercados-container');
       rankingContainer.innerHTML = resultadosPorMercado
         .map((res, idx) => {
@@ -1792,9 +1736,6 @@
       lucide.createIcons();
     }
 
-    // =========================================================================
-    // FORMAS DE PAGAMENTO (MODELO IFOOD)
-    // =========================================================================
     function calcularTotaisPagamento(subtotal) {
       const taxaEntrega = state.pagamento.entregaModo === 'entrega' ? TAXA_ENTREGA_JOINVILLE : 0;
       const desconto = state.pagamento.cupomAplicado ? subtotal * 0.1 : 0;
@@ -1805,11 +1746,13 @@
     function atualizarResumoPagamentoExterno(comp) {
       const info = METODOS_INFO[state.pagamento.metodo] || METODOS_INFO.pix;
       const subtotal = obterSubtotalAtivo(comp);
-      const { total } = calcularTotaisPagamento(subtotal);
+      const { taxaEntrega, desconto, total } = calcularTotaisPagamento(subtotal);
 
       let detalheExtra = '';
-      if (state.pagamento.metodo === 'credito' && Number(state.pagamento.parcelas) > 1) {
-        detalheExtra = ` • ${state.pagamento.parcelas}x de ${formatarMoeda(total / Number(state.pagamento.parcelas))}`;
+      if (state.pagamento.metodo === 'pix') {
+        detalheExtra = ' • Sem juros ou taxa do Pix';
+      } else if (state.pagamento.metodo === 'credito' && Number(state.pagamento.parcelas) > 1) {
+        detalheExtra = ` • ${state.pagamento.parcelas}x de ${formatarMoeda(total / Number(state.pagamento.parcelas))} sem juros`;
       } else if (
         (state.pagamento.metodo === 'va_app' || state.pagamento.metodo === 'va_maquininha') &&
         state.pagamento.bandeiraVa
@@ -1819,14 +1762,30 @@
         detalheExtra = ` • Troco p/ ${state.pagamento.trocoPara}`;
       }
 
-      document.getElementById('resumo-entrega-badge').textContent =
-        state.pagamento.entregaModo === 'entrega' ? 'Entrega Joinville' : 'Retirada na Loja';
-      document.getElementById('resumo-pagamento-texto').textContent =
-        `${info.titulo}${detalheExtra} • ${formatarMoeda(total)}`;
-      document.getElementById('resumo-pagamento-sub').textContent =
+      const entregaBadge = document.getElementById('resumo-entrega-badge');
+      if (state.pagamento.entregaModo === 'entrega') {
+        entregaBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800';
+        entregaBadge.textContent = `Entrega Joinville (+${formatarMoeda(TAXA_ENTREGA_JOINVILLE)})`;
+      } else {
+        entregaBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700';
+        entregaBadge.textContent = 'Retirada na Loja (R$ 0,00)';
+      }
+
+      document.getElementById('resumo-pagamento-texto').textContent = `${info.titulo}${detalheExtra}`;
+      document.getElementById('resumo-calc-subtotal').textContent = formatarMoeda(subtotal);
+      document.getElementById('resumo-calc-entrega').textContent =
+        taxaEntrega > 0 ? `+ ${formatarMoeda(taxaEntrega)}` : 'R$ 0,00';
+      document.getElementById('resumo-calc-desconto').textContent =
+        desconto > 0 ? `- ${formatarMoeda(desconto)}` : 'R$ 0,00';
+      document.getElementById('resumo-calc-total').textContent = formatarMoeda(total);
+
+      const baseNome =
         state.modoSelecaoCesta === 'mista'
-          ? 'Calculado sobre a Cesta Mista • Toque para editar'
-          : `Calculado sobre ${comp.resultadosPorMercado[0]?.mercado || 'melhor mercado'} • Toque para editar`;
+          ? 'Cesta Mista'
+          : comp.resultadosPorMercado[0]?.mercado || 'melhor mercado';
+      document.getElementById('resumo-pagamento-sub').textContent =
+        `Base: ${baseNome} (${formatarMoeda(subtotal)})` +
+        (taxaEntrega > 0 ? ` + entrega (${formatarMoeda(taxaEntrega)})` : ' + sem taxa de entrega');
     }
 
     function renderizarModalPagamento() {
@@ -1834,7 +1793,13 @@
       const subtotal = comp ? obterSubtotalAtivo(comp) : 0;
       const { taxaEntrega, desconto, total } = calcularTotaisPagamento(subtotal);
 
-      // Botões Entrega vs Retirada
+      document
+        .getElementById('aviso-entrega-mista')
+        .classList.toggle(
+          'hidden',
+          !(state.modoSelecaoCesta === 'mista' && state.pagamento.entregaModo === 'entrega')
+        );
+
       document.querySelectorAll('.btn-entrega-modo').forEach((btn) => {
         const ativo = btn.dataset.entrega === state.pagamento.entregaModo;
         btn.className = `btn-entrega-modo p-3 rounded-2xl border text-left transition ${
@@ -1844,7 +1809,6 @@
         }`;
       });
 
-      // Abas Pagar pelo App vs Pagar na Entrega
       document.querySelectorAll('.btn-canal-pagamento').forEach((btn) => {
         const ativo = btn.dataset.canal === state.pagamento.canal;
         btn.className = `btn-canal-pagamento py-2 px-3 rounded-lg text-xs font-bold transition ${
@@ -1857,7 +1821,6 @@
         .getElementById('opcoes-canal-entrega')
         .classList.toggle('hidden', state.pagamento.canal !== 'entrega');
 
-      // Seleção do método
       document.querySelectorAll('.btn-metodo-pagamento').forEach((btn) => {
         const ativo = btn.dataset.metodo === state.pagamento.metodo;
         btn.className = `btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition ${
@@ -1867,7 +1830,6 @@
         }`;
       });
 
-      // Campos extras
       document
         .getElementById('campo-extra-credito')
         .classList.toggle('hidden', state.pagamento.metodo !== 'credito');
@@ -1881,14 +1843,13 @@
         .getElementById('campo-extra-dinheiro')
         .classList.toggle('hidden', state.pagamento.metodo !== 'dinheiro');
 
-      // Valores financeiros
       document.getElementById('checkout-label-subtotal').textContent =
         state.modoSelecaoCesta === 'mista' ? 'Subtotal (Cesta Mista)' : 'Subtotal da cesta';
       document.getElementById('checkout-subtotal').textContent = formatarMoeda(subtotal);
       document.getElementById('checkout-label-entrega').textContent =
         state.pagamento.entregaModo === 'entrega' ? 'Taxa de entrega (Joinville)' : 'Retirada na loja';
       document.getElementById('checkout-entrega').textContent =
-        taxaEntrega > 0 ? formatarMoeda(taxaEntrega) : 'Grátis';
+        taxaEntrega > 0 ? formatarMoeda(taxaEntrega) : 'Grátis (R$ 0,00)';
 
       const linhaDesc = document.getElementById('checkout-linha-desconto');
       if (state.pagamento.cupomAplicado && desconto > 0) {
@@ -1911,7 +1872,7 @@
         return;
       }
       document.getElementById('checkout-confirmado-box').classList.add('hidden');
-      document.getElementById('input-parcelas').value = state.pagamento.parcelas;
+      document.getElementById('select-parcelas').value = state.pagamento.parcelas;
       document.getElementById('select-bandeira-va').value = state.pagamento.bandeiraVa;
       document.getElementById('input-troco').value = state.pagamento.trocoPara;
       renderizarModalPagamento();
@@ -1928,9 +1889,6 @@
       modal.classList.remove('flex');
     }
 
-    // =========================================================================
-    // EVENTOS GLOBAIS
-    // =========================================================================
     function configurarEventos() {
       document.querySelectorAll('.btn-refresh-data').forEach((btn) => {
         btn.addEventListener('click', carregarDadosSupabase);
@@ -1992,7 +1950,6 @@
         }
       });
 
-      // Seleção entre Melhor Opção e Cesta Mista
       document.getElementById('card-vencedor').addEventListener('click', () => {
         state.modoSelecaoCesta = 'vencedor';
         renderizarListaEComparacao();
@@ -2019,7 +1976,6 @@
         renderizarListaEComparacao();
       });
 
-      // Catálogo
       document.getElementById('input-busca').addEventListener('input', aplicarFiltrosCatalogo);
       document.getElementById('select-ordenacao').addEventListener('change', aplicarFiltrosCatalogo);
 
@@ -2070,7 +2026,6 @@
         adicionarProdutoEspecificoALista(Number(btn.dataset.addProdutoId));
       });
 
-      // Modal Pagamento
       document.getElementById('btn-abrir-pagamento').addEventListener('click', abrirModalPagamento);
       document.getElementById('btn-fechar-pagamento').addEventListener('click', fecharModalPagamento);
 
@@ -2151,7 +2106,7 @@
 
         document.getElementById('confirmado-titulo').textContent = `${info.titulo} selecionado!`;
         document.getElementById('confirmado-detalhe').textContent =
-          `${cestaTexto} • ${modoTexto} • Total: ${formatarMoeda(total)}.`;
+          `${cestaTexto} • ${modoTexto} • Subtotal: ${formatarMoeda(subtotal)} • Total: ${formatarMoeda(total)}.`;
 
         document
           .getElementById('pix-copia-cola-area')
@@ -2177,7 +2132,7 @@
       document.getElementById('btn-copiar-resumo-pedido').addEventListener('click', async () => {
         const comp = calcularComparacao();
         const subtotal = obterSubtotalAtivo(comp);
-        const { total } = calcularTotaisPagamento(subtotal);
+        const { taxaEntrega, desconto, total } = calcularTotaisPagamento(subtotal);
         const info = METODOS_INFO[state.pagamento.metodo] || METODOS_INFO.pix;
         const itensTexto = state.lista
           .map((i) => `• ${i.quantidade}x ${i.nome}`)
@@ -2188,6 +2143,9 @@
           `Estratégia: ${state.modoSelecaoCesta === 'mista' ? 'Cesta Mista' : comp.resultadosPorMercado[0]?.mercado}`,
           `Recebimento: ${state.pagamento.entregaModo === 'entrega' ? 'Entrega Joinville' : 'Retirada na Loja'}`,
           `Pagamento: ${info.titulo}`,
+          `Subtotal: ${formatarMoeda(subtotal)}`,
+          `Entrega: ${formatarMoeda(taxaEntrega)}`,
+          ...(desconto > 0 ? [`Desconto: -${formatarMoeda(desconto)}`] : []),
           `Total estimado: *${formatarMoeda(total)}*`,
           ``,
           `Itens:`,
