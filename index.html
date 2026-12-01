@@ -151,7 +151,7 @@
           </span>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Descubra onde sua compra sai mais barata</h2>
           <p class="text-sm text-emerald-50 mt-1 max-w-2xl">
-            Escolha entre comprar em um único mercado ou montar a <strong>Cesta Mista</strong> no menor preço de cada item, com cálculo transparente de subtotal e entrega.
+            Calcule a entrega do seu endereço em Joinville até o estabelecimento escolhido (base + km) ou compare retirando na loja.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -230,13 +230,53 @@
           </div>
 
           <div id="comparacao-resultados" class="hidden space-y-5">
+            <!-- Box de Endereço / Rota estilo Uber/99 em Joinville -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                  <h3 class="text-sm font-extrabold text-slate-900">Rota de Entrega em Joinville (Base R$ 4,50 + R$ 1,65/km)</h3>
+                </div>
+                <span id="rota-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">
+                  CEP padrão Joinville (Centro)
+                </span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="input-cep-usuario"
+                  type="text"
+                  maxlength="9"
+                  placeholder="Digite seu CEP em Joinville (ex.: 89204-000)"
+                  class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+                />
+                <input
+                  id="input-endereco-complemento"
+                  type="text"
+                  placeholder="Rua / Bairro (opcional para refinar rota)"
+                  class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+                />
+                <button
+                  id="btn-calcular-rota"
+                  type="button"
+                  class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition shrink-0"
+                >
+                  <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                  <span>Calcular Rota</span>
+                </button>
+              </div>
+              <p id="rota-descricao-endereco" class="text-xs text-slate-500">
+                Ponto atual: Centro, Joinville - SC • Distâncias calculadas por rota viária até cada mercado.
+              </p>
+            </div>
+
             <!-- Cards Selecionáveis: Melhor Opção vs Cesta Mista -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div id="card-vencedor" class="bg-white rounded-2xl p-5 shadow-sm transition"></div>
               <div id="card-cesta-mista" class="bg-white rounded-2xl p-5 shadow-sm transition"></div>
             </div>
 
-            <!-- Barra Transparente de Pagamento & Entrega -->
+            <!-- Barra Transparente de Pagamento & Cálculo -->
             <div id="barra-pagamento-resumo" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div class="space-y-1">
@@ -246,10 +286,10 @@
                       Pagamento &amp; Cálculo
                     </span>
                     <span id="resumo-entrega-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
-                      Retirada na Loja (Sem taxa)
+                      Retirada na Loja (R$ 0,00)
                     </span>
                   </div>
-                  <p id="resumo-pagamento-texto" class="text-sm font-bold text-slate-900">Pix Instantâneo • Sem taxa ou juros</p>
+                  <p id="resumo-pagamento-texto" class="text-sm font-bold text-slate-900">Pix Instantâneo • Sem juros ou taxa do Pix</p>
                 </div>
 
                 <button
@@ -262,14 +302,13 @@
                 </button>
               </div>
 
-              <!-- Linha de transparência: Subtotal + Entrega + Desconto = Total -->
               <div class="pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <div class="bg-slate-50 rounded-xl p-2.5">
                   <span class="text-slate-500 block">Subtotal itens</span>
                   <strong id="resumo-calc-subtotal" class="text-slate-900 text-sm">R$ 0,00</strong>
                 </div>
                 <div class="bg-slate-50 rounded-xl p-2.5">
-                  <span class="text-slate-500 block">Taxa entrega</span>
+                  <span id="resumo-label-entrega" class="text-slate-500 block">Taxa entrega</span>
                   <strong id="resumo-calc-entrega" class="text-slate-900 text-sm">R$ 0,00</strong>
                 </div>
                 <div class="bg-slate-50 rounded-xl p-2.5">
@@ -292,7 +331,7 @@
                     <i data-lucide="route" class="w-3.5 h-3.5"></i>
                     Roteiro Inteligente Selecionado
                   </span>
-                  <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Onde comprar cada item para pagar menos</h3>
+                  <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Onde comprar cada item e entrega por mercado</h3>
                 </div>
                 <span id="mista-total-pill" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold self-start sm:self-auto">
                   Subtotal: R$ 0,00
@@ -436,14 +475,14 @@
             >
               <div class="flex items-center justify-between mb-1">
                 <i data-lucide="bike" class="w-4 h-4 text-emerald-600"></i>
-                <span class="text-[11px] font-bold text-slate-500">+ R$ 9,90</span>
+                <span id="modal-entrega-preco-tag" class="text-[11px] font-bold text-slate-700">+ R$ 0,00</span>
               </div>
               <p class="text-xs font-bold text-slate-900">Entrega em Joinville</p>
-              <p class="text-[11px] text-slate-500">Taxa opcional • 45–70 min</p>
+              <p id="modal-entrega-rota-sub" class="text-[11px] text-slate-500">Rota por km até o destino</p>
             </button>
           </div>
           <p id="aviso-entrega-mista" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2">
-            Na <strong>Cesta Mista</strong> os itens ficam em mercados diferentes; a taxa exibida é apenas uma estimativa por entrega única.
+            Na <strong>Cesta Mista</strong> somamos a taxa de entrega de cada supermercado onde você vai retirar/receber itens.
           </p>
         </div>
 
@@ -726,7 +765,25 @@
       'https://ceshzikdpujrpngjyjcm.supabase.co/rest/v1/precos_joinville?select=*&order=coletado_em.desc&limit=2000';
     const SUPABASE_KEY = 'sb_publishable_SouCTuFqj0NaFnjqBtbdYA_kfa-F-2S';
     const STORAGE_KEY_LISTA = 'economizaja_joinville_lista_v1';
-    const TAXA_ENTREGA_JOINVILLE = 9.90;
+
+    // Esquema estilo Uber/99 em Joinville: tarifa base + valor por km de rota
+    const TARIFA_BASE_ENTREGA = 4.50;
+    const PRECO_POR_KM_ROTA = 1.65;
+    const FRETE_MINIMO_ENTREGA = 6.50;
+
+    // Pontos de referência de Joinville (SC)
+    const PONTO_PADRAO_JOINVILLE = {
+      lat: -26.3044,
+      lon: -48.8487,
+      label: 'Centro, Joinville - SC (CEP 89201-100)',
+    };
+
+    const COORDENADAS_MERCADOS_JOINVILLE = {
+      'Giassi': { lat: -26.2836, lon: -48.8492, bairro: 'Saguaçu / Boa Vista' },
+      'Bistek': { lat: -26.2719, lon: -48.8318, bairro: 'Iririú / Joinville' },
+      'Cooper': { lat: -26.3324, lon: -48.8428, bairro: 'América / Anita Garibaldi' },
+      "Sam's Club": { lat: -26.2912, lon: -48.8265, bairro: 'Atiradores / Joinville' },
+    };
 
     const MERCADOS_PADRAO = ['Giassi', 'Bistek', 'Cooper', "Sam's Club"];
 
@@ -759,6 +816,8 @@
       busca: '',
       lista: [],
       mercadosExpandidos: {},
+      localizacaoUsuario: { ...PONTO_PADRAO_JOINVILLE, cep: '' },
+      rotasPorMercado: {}, // { [mercado]: { km, minutos, valorEntrega, fonte } }
       pagamento: {
         entregaModo: 'retirada',
         canal: 'app',
@@ -841,6 +900,197 @@
       }, 2500);
     }
 
+    // =========================================================================
+    // ROTA & ENTREGA ESTILO UBER / 99 (JOINVILLE)
+    // =========================================================================
+    function distanciaHaversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = (g) => (g * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function calcularValorEntregaPorKm(km) {
+      const bruto = TARIFA_BASE_ENTREGA + km * PRECO_POR_KM_ROTA;
+      return Number(Math.max(FRETE_MINIMO_ENTREGA, bruto).toFixed(2));
+    }
+
+    async function consultarRotaOSRM(origem, destino) {
+      const url = `https://router.project-osrm.org/route/v1/driving/${origem.lon},${origem.lat};${destino.lon},${destino.lat}?overview=false`;
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('OSRM indisponível');
+        const data = await resp.json();
+        const route = data?.routes?.[0];
+        if (!route) throw new Error('Rota não encontrada');
+        const km = Number((route.distance / 1000).toFixed(1));
+        const minutos = Math.max(8, Math.round(route.duration / 60));
+        return {
+          km,
+          minutos,
+          valorEntrega: calcularValorEntregaPorKm(km),
+          fonte: 'rota',
+        };
+      } catch (e) {
+        // Fallback: distância em linha reta * 1.32 para aproximar traçado urbano
+        const kmEstimado = Number((distanciaHaversineKm(origem.lat, origem.lon, destino.lat, destino.lon) * 1.32).toFixed(1));
+        const minutosEstimados = Math.max(8, Math.round(kmEstimado * 3.2));
+        return {
+          km: Math.max(0.8, kmEstimado),
+          minutos: minutosEstimados,
+          valorEntrega: calcularValorEntregaPorKm(Math.max(0.8, kmEstimado)),
+          fonte: 'estimada',
+        };
+      }
+    }
+
+    async function atualizarRotasTodosMercados() {
+      const origem = state.localizacaoUsuario;
+      const entradas = await Promise.all(
+        MERCADOS_PADRAO.map(async (mercado) => {
+          const dest = COORDENADAS_MERCADOS_JOINVILLE[mercado];
+          const rota = await consultarRotaOSRM(origem, dest);
+          return [mercado, rota];
+        })
+      );
+      state.rotasPorMercado = Object.fromEntries(entradas);
+      if (state.lista.length > 0 && state.produtos.length > 0) {
+        renderizarListaEComparacao();
+      }
+    }
+
+    async function geocodificarEnderecoJoinville() {
+      const cepRaw = document.getElementById('input-cep-usuario').value.replace(/\D/g, '');
+      const complemento = document.getElementById('input-endereco-complemento').value.trim();
+      const badge = document.getElementById('rota-status-badge');
+      const desc = document.getElementById('rota-descricao-endereco');
+
+      if (!cepRaw && !complemento) {
+        state.localizacaoUsuario = { ...PONTO_PADRAO_JOINVILLE, cep: '' };
+        badge.textContent = 'CEP padrão Joinville (Centro)';
+        desc.textContent = `Ponto atual: ${PONTO_PADRAO_JOINVILLE.label}`;
+        await atualizarRotasTodosMercados();
+        mostrarToast('Rota recalculada a partir do Centro de Joinville.');
+        return;
+      }
+
+      if (cepRaw && cepRaw.length !== 8) {
+        mostrarToast('Digite um CEP válido com 8 dígitos (ex.: 89204-000).', 'info');
+        return;
+      }
+
+      badge.textContent = 'Localizando em Joinville...';
+
+      let ruaBairro = '';
+      if (cepRaw.length === 8) {
+        try {
+          const viaCepResp = await fetch(`https://viacep.com.br/ws/${cepRaw}/json/`);
+          if (viaCepResp.ok) {
+            const vc = await viaCepResp.json();
+            if (!vc.erro) {
+              ruaBairro = [vc.logradouro, vc.bairro].filter(Boolean).join(', ');
+            }
+          }
+        } catch (e) {}
+      }
+
+      const consultaEndereco = [complemento || ruaBairro, 'Joinville', 'Santa Catarina', 'Brasil']
+        .filter(Boolean)
+        .join(', ');
+
+      try {
+        const nomUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(
+          consultaEndereco
+        )}`;
+        const nomResp = await fetch(nomUrl, {
+          headers: { Accept: 'application/json' },
+        });
+        const resultados = nomResp.ok ? await nomResp.json() : [];
+
+        if (Array.isArray(resultados) && resultados.length > 0) {
+          state.localizacaoUsuario = {
+            lat: Number(resultados[0].lat),
+            lon: Number(resultados[0].lon),
+            cep: cepRaw,
+            label: complemento || ruaBairro || `CEP ${cepRaw.replace(/(\d{5})(\d{3})/, '$1-$2')}, Joinville - SC`,
+          };
+          badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 self-start sm:self-auto';
+          badge.textContent = 'Endereço localizado';
+        } else {
+          // Aproximação por região de Joinville caso Nominatim não retorne o CEP exato
+          const prefixo = cepRaw.slice(0, 5);
+          const ajustesRegiao = {
+            '89201': { lat: -26.3044, lon: -48.8487, bairro: 'Centro' },
+            '89202': { lat: -26.2980, lon: -48.8560, bairro: 'Glória / Santo Antônio' },
+            '89203': { lat: -26.3180, lon: -48.8450, bairro: 'Atiradores / América' },
+            '89204': { lat: -26.2840, lon: -48.8460, bairro: 'Saguaçu / Boa Vista' },
+            '89205': { lat: -26.2710, lon: -48.8290, bairro: 'Iririú' },
+            '89206': { lat: -26.2560, lon: -48.8220, bairro: 'Aventureiro / Jardim Iririú' },
+            '89207': { lat: -26.3420, lon: -48.8490, bairro: 'Floresta / Anita Garibaldi' },
+            '89208': { lat: -26.3550, lon: -48.8650, bairro: 'Boehmerwald / Jarivatuba' },
+            '89209': { lat: -26.3220, lon: -48.8820, bairro: 'Costa e Silva / Nova Brasília' },
+            '89210': { lat: -26.2950, lon: -48.8950, bairro: 'Vila Nova' },
+          };
+          const reg = ajustesRegiao[prefixo] || { lat: -26.3044, lon: -48.8487, bairro: 'Joinville' };
+          state.localizacaoUsuario = {
+            lat: reg.lat,
+            lon: reg.lon,
+            cep: cepRaw,
+            label: complemento || `${reg.bairro} (CEP ${cepRaw.replace(/(\d{5})(\d{3})/, '$1-$2')}), Joinville - SC`,
+          };
+          badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 self-start sm:self-auto';
+          badge.textContent = 'Estimativa por bairro/CEP';
+        }
+      } catch (e) {
+        state.localizacaoUsuario = {
+          ...PONTO_PADRAO_JOINVILLE,
+          cep: cepRaw,
+          label: complemento || `CEP ${cepRaw}, Joinville - SC`,
+        };
+        badge.textContent = 'Rota aproximada';
+      }
+
+      desc.textContent = `Ponto atual: ${state.localizacaoUsuario.label}`;
+      await atualizarRotasTodosMercados();
+      mostrarToast('Taxa de entrega calculada até os mercados de Joinville!');
+    }
+
+    function obterEntregaAtiva(comp) {
+      if (state.pagamento.entregaModo !== 'entrega') {
+        return { valor: 0, detalhe: 'Retirada na loja (sem taxa de entrega)' };
+      }
+      if (state.modoSelecaoCesta === 'mista') {
+        const soma = comp.roteiroOrdenado.reduce((acc, grupo) => {
+          const rota = state.rotasPorMercado[grupo.mercado];
+          return acc + (rota ? rota.valorEntrega : FRETE_MINIMO_ENTREGA);
+        }, 0);
+        const kmTotal = comp.roteiroOrdenado.reduce((acc, grupo) => {
+          const rota = state.rotasPorMercado[grupo.mercado];
+          return acc + (rota ? rota.km : 0);
+        }, 0);
+        return {
+          valor: Number(soma.toFixed(2)),
+          detalhe: `${comp.roteiroOrdenado.length} parada(s) • ${kmTotal.toFixed(1)} km total`,
+        };
+      }
+      const mercadoTop = comp.resultadosPorMercado[0]?.mercado;
+      const rota = mercadoTop ? state.rotasPorMercado[mercadoTop] : null;
+      const valor = rota ? rota.valorEntrega : FRETE_MINIMO_ENTREGA;
+      return {
+        valor,
+        detalhe: rota
+          ? `${mercadoTop} • ${rota.km.toFixed(1)} km (~${rota.minutos} min)`
+          : `${mercadoTop || 'Mercado'}`,
+      };
+    }
+
+    // =========================================================================
+    // SUPABASE
+    // =========================================================================
     async function carregarDadosSupabase() {
       const stateLoading = document.getElementById('state-loading');
       const stateError = document.getElementById('state-error');
@@ -937,6 +1187,7 @@
         aplicarFiltrosCatalogo();
         renderizarListaEComparacao();
         trocarAba(state.abaAtiva);
+        atualizarRotasTodosMercados();
       } catch (erro) {
         console.error('Erro ao carregar Supabase:', erro);
         statusDot.className = 'w-2 h-2 rounded-full bg-red-500';
@@ -1374,9 +1625,11 @@
           }
         }
 
+        const rota = state.rotasPorMercado[mercado] || null;
         return {
           mercado,
           total,
+          rota,
           encontrados,
           totalLista: state.lista.length,
           completo: encontrados === state.lista.length && state.lista.length > 0,
@@ -1417,6 +1670,7 @@
             roteiroPorMercado[melhorEscolha.mercado] = {
               mercado: melhorEscolha.mercado,
               subtotalMercado: 0,
+              rota: state.rotasPorMercado[melhorEscolha.mercado] || null,
               itens: [],
             };
           }
@@ -1553,6 +1807,7 @@
         <p class="text-3xl font-extrabold text-slate-900 mt-1">${formatarMoeda(vencedor.total)}</p>
         <p class="text-xs text-slate-500 mt-1">
           ${vencedor.encontrados} de ${vencedor.totalLista} itens encontrados
+          ${vencedor.rota ? `• ${vencedor.rota.km.toFixed(1)} km (entrega ${formatarMoeda(vencedor.rota.valorEntrega)})` : ''}
         </p>
         ${
           economia > 0
@@ -1583,7 +1838,7 @@
         </div>
         <p class="text-3xl font-extrabold text-slate-900 mt-1">${formatarMoeda(totalCestaMista)}</p>
         <p class="text-xs text-slate-500 mt-1">
-          Comprando cada item no mercado mais barato (${encontradosMista}/${state.lista.length} itens)
+          Menor preço por item em ${roteiroOrdenado.length} mercado(s) (${encontradosMista}/${state.lista.length} itens)
         </p>
         <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold">
           <i data-lucide="piggy-bank" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -1602,12 +1857,18 @@
         document.getElementById('roteiro-cesta-mista-lista').innerHTML = roteiroOrdenado
           .map((grupo) => {
             const estilo = obterEstiloMercado(grupo.mercado);
+            const rotaInfo = grupo.rota
+              ? `${grupo.rota.km.toFixed(1)} km • Entrega ${formatarMoeda(grupo.rota.valorEntrega)}`
+              : 'Calculando rota...';
             return `
               <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/70">
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${estilo.badge}">
-                    ${escaparHTML(grupo.mercado)}
-                  </span>
+                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/70 flex-wrap">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${estilo.badge}">
+                      ${escaparHTML(grupo.mercado)}
+                    </span>
+                    <span class="text-[11px] text-slate-500">${escaparHTML(rotaInfo)}</span>
+                  </div>
                   <span class="text-sm font-extrabold text-slate-900">${formatarMoeda(grupo.subtotalMercado)}</span>
                 </div>
                 <div class="space-y-1.5">
@@ -1640,6 +1901,9 @@
             state.mercadosExpandidos[res.mercado] !== undefined
               ? state.mercadosExpandidos[res.mercado]
               : idx === 0;
+          const rotaTexto = res.rota
+            ? `${res.rota.km.toFixed(1)} km • ~${res.rota.minutos} min • Entrega ${formatarMoeda(res.rota.valorEntrega)}`
+            : 'Calculando distância...';
 
           return `
             <div class="bg-white border ${idx === 0 ? 'border-emerald-300' : 'border-slate-200'} rounded-2xl overflow-hidden shadow-xs">
@@ -1665,6 +1929,7 @@
                         ${res.encontrados}/${res.totalLista} itens
                       </span>
                     </div>
+                    <p class="text-[11px] text-slate-500 mt-1 truncate">${escaparHTML(rotaTexto)}</p>
                   </div>
                 </div>
 
@@ -1736,17 +2001,18 @@
       lucide.createIcons();
     }
 
-    function calcularTotaisPagamento(subtotal) {
-      const taxaEntrega = state.pagamento.entregaModo === 'entrega' ? TAXA_ENTREGA_JOINVILLE : 0;
+    function calcularTotaisPagamento(subtotal, comp) {
+      const entregaInfo = comp ? obterEntregaAtiva(comp) : { valor: 0, detalhe: '' };
+      const taxaEntrega = entregaInfo.valor;
       const desconto = state.pagamento.cupomAplicado ? subtotal * 0.1 : 0;
       const total = Math.max(0, subtotal + taxaEntrega - desconto);
-      return { subtotal, taxaEntrega, desconto, total };
+      return { subtotal, taxaEntrega, detalheEntrega: entregaInfo.detalhe, desconto, total };
     }
 
     function atualizarResumoPagamentoExterno(comp) {
       const info = METODOS_INFO[state.pagamento.metodo] || METODOS_INFO.pix;
       const subtotal = obterSubtotalAtivo(comp);
-      const { taxaEntrega, desconto, total } = calcularTotaisPagamento(subtotal);
+      const { taxaEntrega, detalheEntrega, desconto, total } = calcularTotaisPagamento(subtotal, comp);
 
       let detalheExtra = '';
       if (state.pagamento.metodo === 'pix') {
@@ -1765,7 +2031,7 @@
       const entregaBadge = document.getElementById('resumo-entrega-badge');
       if (state.pagamento.entregaModo === 'entrega') {
         entregaBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800';
-        entregaBadge.textContent = `Entrega Joinville (+${formatarMoeda(TAXA_ENTREGA_JOINVILLE)})`;
+        entregaBadge.textContent = `Entrega (${formatarMoeda(taxaEntrega)})`;
       } else {
         entregaBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700';
         entregaBadge.textContent = 'Retirada na Loja (R$ 0,00)';
@@ -1784,14 +2050,26 @@
           ? 'Cesta Mista'
           : comp.resultadosPorMercado[0]?.mercado || 'melhor mercado';
       document.getElementById('resumo-pagamento-sub').textContent =
-        `Base: ${baseNome} (${formatarMoeda(subtotal)})` +
-        (taxaEntrega > 0 ? ` + entrega (${formatarMoeda(taxaEntrega)})` : ' + sem taxa de entrega');
+        `Base: ${baseNome} (${formatarMoeda(subtotal)}) • ${detalheEntrega}`;
     }
 
     function renderizarModalPagamento() {
       const comp = state.lista.length > 0 ? calcularComparacao() : null;
       const subtotal = comp ? obterSubtotalAtivo(comp) : 0;
-      const { taxaEntrega, desconto, total } = calcularTotaisPagamento(subtotal);
+      const { taxaEntrega, detalheEntrega, desconto, total } = calcularTotaisPagamento(subtotal, comp);
+
+      const previewEntrega = comp
+        ? obterEntregaAtiva({
+            ...comp,
+          })
+        : { valor: FRETE_MINIMO_ENTREGA, detalhe: 'Rota por km até o destino' };
+
+      const valorEntregaExibido =
+        state.pagamento.entregaModo === 'entrega' ? taxaEntrega : previewEntrega.valor;
+      document.getElementById('modal-entrega-preco-tag').textContent =
+        `+ ${formatarMoeda(valorEntregaExibido)}`;
+      document.getElementById('modal-entrega-rota-sub').textContent =
+        state.pagamento.entregaModo === 'entrega' ? detalheEntrega : 'Rota por km até o destino';
 
       document
         .getElementById('aviso-entrega-mista')
@@ -1847,7 +2125,9 @@
         state.modoSelecaoCesta === 'mista' ? 'Subtotal (Cesta Mista)' : 'Subtotal da cesta';
       document.getElementById('checkout-subtotal').textContent = formatarMoeda(subtotal);
       document.getElementById('checkout-label-entrega').textContent =
-        state.pagamento.entregaModo === 'entrega' ? 'Taxa de entrega (Joinville)' : 'Retirada na loja';
+        state.pagamento.entregaModo === 'entrega'
+          ? `Taxa de entrega (${detalheEntrega})`
+          : 'Retirada na loja';
       document.getElementById('checkout-entrega').textContent =
         taxaEntrega > 0 ? formatarMoeda(taxaEntrega) : 'Grátis (R$ 0,00)';
 
@@ -1896,6 +2176,11 @@
 
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => trocarAba(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-calcular-rota').addEventListener('click', geocodificarEnderecoJoinville);
+      document.getElementById('input-cep-usuario').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') geocodificarEnderecoJoinville();
       });
 
       document.getElementById('btn-cesta-basica').addEventListener('click', montarCestaBasica);
@@ -2091,7 +2376,7 @@
       document.getElementById('btn-confirmar-pagamento').addEventListener('click', () => {
         const comp = calcularComparacao();
         const subtotal = obterSubtotalAtivo(comp);
-        const { total } = calcularTotaisPagamento(subtotal);
+        const { total } = calcularTotaisPagamento(subtotal, comp);
         const info = METODOS_INFO[state.pagamento.metodo] || METODOS_INFO.pix;
 
         const box = document.getElementById('checkout-confirmado-box');
@@ -2132,7 +2417,7 @@
       document.getElementById('btn-copiar-resumo-pedido').addEventListener('click', async () => {
         const comp = calcularComparacao();
         const subtotal = obterSubtotalAtivo(comp);
-        const { taxaEntrega, desconto, total } = calcularTotaisPagamento(subtotal);
+        const { taxaEntrega, detalheEntrega, desconto, total } = calcularTotaisPagamento(subtotal, comp);
         const info = METODOS_INFO[state.pagamento.metodo] || METODOS_INFO.pix;
         const itensTexto = state.lista
           .map((i) => `• ${i.quantidade}x ${i.nome}`)
@@ -2140,8 +2425,9 @@
 
         const resumo = [
           `*EconomizaJá Joinville*`,
+          `Origem: ${state.localizacaoUsuario.label}`,
           `Estratégia: ${state.modoSelecaoCesta === 'mista' ? 'Cesta Mista' : comp.resultadosPorMercado[0]?.mercado}`,
-          `Recebimento: ${state.pagamento.entregaModo === 'entrega' ? 'Entrega Joinville' : 'Retirada na Loja'}`,
+          `Recebimento: ${state.pagamento.entregaModo === 'entrega' ? `Entrega (${detalheEntrega})` : 'Retirada na Loja'}`,
           `Pagamento: ${info.titulo}`,
           `Subtotal: ${formatarMoeda(subtotal)}`,
           `Entrega: ${formatarMoeda(taxaEntrega)}`,
