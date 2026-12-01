@@ -358,4 +358,1856 @@
       <div id="grid-produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
 
       <div id="catalogo-vazio" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center shadow-sm">
-        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-3
+        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
+        <h3 class="text-base font-bold text-slate-800">Nenhuma oferta encontrada</h3>
+        <p class="text-sm text-slate-500 mt-1">Tente ajustar os filtros ou buscar por outro termo.</p>
+        <button
+          id="btn-mostrar-todas"
+          type="button"
+          class="mt-4 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+        >
+          Mostrar todas as ofertas
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL DE FORMAS DE PAGAMENTO & CHECKOUT (MODELO IFOOD)     -->
+  <!-- ========================================================= -->
+  <div id="modal-pagamento" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Topo do Modal -->
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Checkout • Joinville, SC</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Formas de Pagamento</h3>
+        </div>
+        <button
+          id="btn-fechar-pagamento"
+          type="button"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Corpo Rolável -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Recebimento: Entrega vs Retirada -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Como você prefere receber?</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              data-entrega="entrega"
+              class="btn-entrega-modo p-3 rounded-2xl border text-left transition"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <i data-lucide="bike" class="w-4 h-4 text-emerald-600"></i>
+                <span class="text-[11px] font-bold text-slate-500">R$ 9,90</span>
+              </div>
+              <p class="text-xs font-bold text-slate-900">Entrega em Joinville</p>
+              <p class="text-[11px] text-slate-500">45–70 min</p>
+            </button>
+
+            <button
+              type="button"
+              data-entrega="retirada"
+              class="btn-entrega-modo p-3 rounded-2xl border text-left transition"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <i data-lucide="store" class="w-4 h-4 text-emerald-600"></i>
+                <span class="text-[11px] font-bold text-emerald-600">Grátis</span>
+              </div>
+              <p class="text-xs font-bold text-slate-900">Retirar na Loja</p>
+              <p class="text-[11px] text-slate-500">Sem taxa extra</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Abas estilo iFood: Pagar pelo App vs Pagar na Entrega -->
+        <div>
+          <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-3">
+            <button
+              type="button"
+              data-canal="app"
+              class="btn-canal-pagamento py-2 px-3 rounded-lg text-xs font-bold transition"
+            >
+              Pagar pelo App
+            </button>
+            <button
+              type="button"
+              data-canal="entrega"
+              class="btn-canal-pagamento py-2 px-3 rounded-lg text-xs font-bold transition"
+            >
+              Pagar na Entrega / Loja
+            </button>
+          </div>
+
+          <!-- Opções: Pagar pelo App -->
+          <div id="opcoes-canal-app" class="space-y-2">
+            <button
+              type="button"
+              data-metodo="pix"
+              class="btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="qr-code" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Pix Instantâneo</p>
+                  <p class="text-xs text-slate-500">QR Code e Copia e Cola • Aprovação imediata</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Rápido</span>
+            </button>
+
+            <button
+              type="button"
+              data-metodo="credito"
+              class="btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="credit-card" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Cartão de Crédito</p>
+                  <p class="text-xs text-slate-500">Visa, Mastercard, Elo, Hipercard • Até 3x sem juros</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button
+              type="button"
+              data-metodo="debito"
+              class="btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="landmark" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Cartão de Débito Online</p>
+                  <p class="text-xs text-slate-500">Débito em conta via bancos parceiros</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button
+              type="button"
+              data-metodo="va_app"
+              class="btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="utensils" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Vale-Alimentação (VA)</p>
+                  <p class="text-xs text-slate-500">Alelo, Pluxee/Sodexo, Ticket, VR • Sujeito à bandeira do mercado</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+          </div>
+
+          <!-- Opções: Pagar na Entrega / Loja -->
+          <div id="opcoes-canal-entrega" class="hidden space-y-2">
+            <button
+              type="button"
+              data-metodo="maquininha_credito"
+              class="btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="smartphone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Cartão na Maquininha (Crédito / Débito)</p>
+                  <p class="text-xs text-slate-500">Aproximação (NFC) ou chip na entrega/retirada</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button
+              type="button"
+              data-metodo="va_maquininha"
+              class="btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="utensils" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Vale-Alimentação na Maquininha</p>
+                  <p class="text-xs text-slate-500">Alelo, Pluxee, Ticket, VR na hora do recebimento</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+
+            <button
+              type="button"
+              data-metodo="dinheiro"
+              class="btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="banknote" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Dinheiro em Espécie</p>
+                  <p class="text-xs text-slate-500">Informe se precisa de troco</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Campos Extras Condicionais por Método -->
+        <div id="campo-extra-credito" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <label for="select-parcelas" class="block text-xs font-bold text-slate-700">Parcelamento sem juros</label>
+          <select id="select-parcelas" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
+            <option value="1">1x à vista (sem juros)</option>
+            <option value="2">2x sem juros</option>
+            <option value="3">3x sem juros</option>
+          </select>
+        </div>
+
+        <div id="campo-extra-va" class="hidden bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-2">
+          <label for="select-bandeira-va" class="block text-xs font-bold text-amber-900">Bandeira do Vale-Alimentação</label>
+          <select id="select-bandeira-va" class="w-full rounded-xl border border-amber-200 bg-white px-3 py-2 text-sm text-slate-800">
+            <option value="Alelo Alimentação">Alelo Alimentação</option>
+            <option value="Pluxee (Sodexo)">Pluxee (Sodexo)</option>
+            <option value="Ticket Alimentação">Ticket Alimentação</option>
+            <option value="VR Alimentação">VR Alimentação</option>
+          </select>
+          <p class="text-[11px] text-amber-800">Dica: itens não alimentícios podem exigir complemento em Pix ou cartão.</p>
+        </div>
+
+        <div id="campo-extra-dinheiro" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <label for="input-troco" class="block text-xs font-bold text-slate-700">Precisa de troco para quanto? (opcional)</label>
+          <input
+            id="input-troco"
+            type="text"
+            placeholder="Ex.: R$ 100,00 ou deixe vazio se não precisar"
+            class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800"
+          />
+        </div>
+
+        <!-- Cupom de Desconto -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+          <label for="input-cupom" class="block text-xs font-bold text-slate-700 mb-1.5">Cupom promocional (teste: JOINVILLE10)</label>
+          <div class="flex gap-2">
+            <input
+              id="input-cupom"
+              type="text"
+              placeholder="Digite JOINVILLE10"
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm uppercase text-slate-800"
+            />
+            <button
+              id="btn-aplicar-cupom"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition"
+            >
+              Aplicar
+            </button>
+          </div>
+          <p id="cupom-feedback" class="text-xs mt-1.5 hidden"></p>
+        </div>
+
+        <!-- Resumo Financeiro -->
+        <div class="border-t border-slate-100 pt-4 space-y-1.5 text-sm">
+          <div class="flex justify-between text-slate-600">
+            <span id="checkout-label-subtotal">Subtotal da cesta</span>
+            <span id="checkout-subtotal" class="font-semibold text-slate-900">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span id="checkout-label-entrega">Taxa de entrega (Joinville)</span>
+            <span id="checkout-entrega" class="font-semibold text-slate-900">R$ 9,90</span>
+          </div>
+          <div id="checkout-linha-desconto" class="hidden justify-between text-emerald-700 font-semibold">
+            <span>Desconto do cupom (JOINVILLE10)</span>
+            <span id="checkout-desconto">- R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-100">
+            <span>Total estimado</span>
+            <span id="checkout-total" class="text-emerald-700">R$ 0,00</span>
+          </div>
+        </div>
+
+        <!-- Painel Gerado ao Confirmar (Pix Copia e Cola / Resumo) -->
+        <div id="checkout-confirmado-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="confirmado-titulo">Pagamento selecionado com sucesso!</span>
+          </div>
+          <p id="confirmado-detalhe" class="text-xs text-emerald-900 leading-relaxed"></p>
+          <div id="pix-copia-cola-area" class="hidden space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase text-emerald-800">Pix Copia e Cola (simulação)</label>
+            <div class="flex gap-2">
+              <input
+                id="input-pix-code"
+                type="text"
+                readonly
+                value="00020126580014BR.GOV.BCB.PIX0136economizaja-joinville@pix.com.br5204000053039865802BR5918ECONOMIZAJA JOINV6008JOINVILLE62070503***6304A1B2"
+                class="flex-1 rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-mono text-slate-700"
+              />
+              <button
+                id="btn-copiar-pix"
+                type="button"
+                class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0"
+              >
+                Copiar Pix
+              </button>
+            </div>
+          </div>
+          <button
+            id="btn-copiar-resumo-pedido"
+            type="button"
+            class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-100/60 border border-emerald-300 text-emerald-800 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copiar Resumo do Pedido (WhatsApp)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rodapé Fixo do Modal -->
+      <div class="px-5 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-3">
+        <div class="text-xs">
+          <p class="text-slate-500">Total a pagar</p>
+          <p id="checkout-footer-total" class="text-base font-extrabold text-slate-900">R$ 0,00</p>
+        </div>
+        <button
+          id="btn-confirmar-pagamento"
+          type="button"
+          class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition active:scale-95"
+        >
+          Confirmar Forma de Pagamento
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong>EconomizaJá Joinville</strong> • Dados reais coletados em supermercados de Joinville, SC.</p>
+      <p id="footer-ultima-atualizacao">Aguardando sincronização...</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const SUPABASE_ENDPOINT =
+      'https://ceshzikdpujrpngjyjcm.supabase.co/rest/v1/precos_joinville?select=*&order=coletado_em.desc&limit=2000';
+    const SUPABASE_KEY = 'sb_publishable_SouCTuFqj0NaFnjqBtbdYA_kfa-F-2S';
+    const STORAGE_KEY_LISTA = 'economizaja_joinville_lista_v1';
+    const TAXA_ENTREGA_JOINVILLE = 9.90;
+
+    const MERCADOS_PADRAO = ['Giassi', 'Bistek', 'Cooper', "Sam's Club"];
+
+    const ESTILOS_MERCADO = {
+      'Giassi': {
+        badge: 'bg-blue-600 text-white',
+        soft: 'bg-blue-50 text-blue-700 border-blue-200',
+      },
+      'Bistek': {
+        badge: 'bg-red-600 text-white',
+        soft: 'bg-red-50 text-red-700 border-red-200',
+      },
+      'Cooper': {
+        badge: 'bg-green-600 text-white',
+        soft: 'bg-green-50 text-green-700 border-green-200',
+      },
+      "Sam's Club": {
+        badge: 'bg-indigo-600 text-white',
+        soft: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+      },
+    };
+
+    const METODOS_INFO = {
+      pix: {
+        canal: 'app',
+        titulo: 'Pix Instantâneo',
+        curto: 'Pix • Aprovação imediata',
+        sub: 'QR Code e Copia e Cola disponível ao confirmar',
+      },
+      credito: {
+        canal: 'app',
+        titulo: 'Cartão de Crédito',
+        curto: 'Cartão de Crédito',
+        sub: 'Até 3x sem juros no app',
+      },
+      debito: {
+        canal: 'app',
+        titulo: 'Cartão de Débito Online',
+        curto: 'Débito Online',
+        sub: 'Pagamento direto via conta',
+      },
+      va_app: {
+        canal: 'app',
+        titulo: 'Vale-Alimentação (VA)',
+        curto: 'Vale-Alimentação (App)',
+        sub: 'Alelo, Pluxee, Ticket ou VR',
+      },
+      maquininha_credito: {
+        canal: 'entrega',
+        titulo: 'Cartão na Maquininha',
+        curto: 'Cartão na Maquininha',
+        sub: 'Crédito ou débito na entrega/retirada',
+      },
+      va_maquininha: {
+        canal: 'entrega',
+        titulo: 'VA na Maquininha',
+        curto: 'VA na Maquininha',
+        sub: 'Vale-alimentação na entrega/retirada',
+      },
+      dinheiro: {
+        canal: 'entrega',
+        titulo: 'Dinheiro em Espécie',
+        curto: 'Dinheiro',
+        sub: 'Pagamento em espécie na entrega/retirada',
+      },
+    };
+
+    const state = {
+      produtos: [],
+      termosUnicos: [],
+      ultimaAtualizacao: null,
+      abaAtiva: 'comparar',
+      modoSelecaoCesta: 'vencedor', // 'vencedor' | 'mista'
+      filtroMercado: 'Todos',
+      filtroTermo: 'Todos',
+      ordenacao: 'preco_asc',
+      busca: '',
+      lista: [],
+      mercadosExpandidos: {},
+      pagamento: {
+        entregaModo: 'entrega', // 'entrega' | 'retirada'
+        canal: 'app',           // 'app' | 'entrega'
+        metodo: 'pix',
+        parcelas: '1',
+        bandeiraVa: 'Alelo Alimentação',
+        trocoPara: '',
+        cupomAplicado: false,
+      },
+    };
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+      });
+    }
+
+    function formatarDataHora(isoString) {
+      if (!isoString) return '—';
+      const data = new Date(isoString);
+      if (isNaN(data.getTime())) return '—';
+      return data.toLocaleString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    function escaparHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function capitalizarTermo(termo) {
+      if (!termo) return '';
+      return termo.charAt(0).toUpperCase() + termo.slice(1);
+    }
+
+    function obterEstiloMercado(mercado) {
+      return (
+        ESTILOS_MERCADO[mercado] || {
+          badge: 'bg-slate-700 text-white',
+          soft: 'bg-slate-100 text-slate-700 border-slate-200',
+        }
+      );
+    }
+
+    function calcularDescontoPercentual(preco, precoNormal) {
+      const p = Number(preco);
+      const pn = Number(precoNormal);
+      if (!pn || pn <= p || p <= 0) return 0;
+      return Math.round(((pn - p) / pn) * 100);
+    }
+
+    function mostrarToast(mensagem, tipo = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg =
+        tipo === 'success'
+          ? 'bg-slate-900 text-white border-slate-800'
+          : 'bg-amber-600 text-white border-amber-700';
+
+      el.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${bg}`;
+      el.innerHTML = `
+        <i data-lucide="${tipo === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span>${escaparHTML(mensagem)}</span>
+      `;
+      container.appendChild(el);
+      lucide.createIcons({ nodes: [el] });
+
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 2500);
+    }
+
+    // =========================================================================
+    // SUPABASE
+    // =========================================================================
+    async function carregarDadosSupabase() {
+      const stateLoading = document.getElementById('state-loading');
+      const stateError = document.getElementById('state-error');
+      const viewComparar = document.getElementById('view-comparar');
+      const viewExplorar = document.getElementById('view-explorar');
+      const statusDot = document.getElementById('status-dot');
+      const statusText = document.getElementById('status-text');
+
+      document.querySelectorAll('.refresh-icon').forEach((icon) => icon.classList.add('animate-spin'));
+      statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      statusText.textContent = 'Sincronizando preços...';
+
+      if (state.produtos.length === 0) {
+        stateLoading.classList.remove('hidden');
+        stateError.classList.add('hidden');
+        viewComparar.classList.add('hidden');
+        viewExplorar.classList.add('hidden');
+      }
+
+      try {
+        const resposta = await fetch(SUPABASE_ENDPOINT, {
+          method: 'GET',
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+          },
+        });
+
+        if (!resposta.ok) {
+          throw new Error(`Erro HTTP ${resposta.status} ao consultar o Supabase.`);
+        }
+
+        const dadosBrutos = await resposta.json();
+        if (!Array.isArray(dadosBrutos) || dadosBrutos.length === 0) {
+          throw new Error('A tabela precos_joinville está vazia no momento. Execute o script de coleta para popular as ofertas.');
+        }
+
+        dadosBrutos.sort((a, b) => {
+          const dataA = a.coletado_em ? new Date(a.coletado_em).getTime() : 0;
+          const dataB = b.coletado_em ? new Date(b.coletado_em).getTime() : 0;
+          if (dataB !== dataA) return dataB - dataA;
+          return (Number(b.id) || 0) - (Number(a.id) || 0);
+        });
+
+        const mapaUnicos = new Map();
+        let dataMaisRecente = null;
+
+        for (const item of dadosBrutos) {
+          const preco = Number(item.preco);
+          if (!item.mercado || !item.produto || isNaN(preco) || preco <= 0) continue;
+
+          if (!dataMaisRecente && item.coletado_em) {
+            dataMaisRecente = item.coletado_em;
+          }
+
+          const eanLimpo = item.ean ? String(item.ean).trim() : '';
+          const chaveProduto = eanLimpo !== '' ? `ean:${eanLimpo}` : `nome:${String(item.produto).trim().toLowerCase()}`;
+          const chaveUnica = `${item.mercado.trim()}|${chaveProduto}`;
+
+          if (!mapaUnicos.has(chaveUnica)) {
+            const precoNormal = Number(item.preco_normal) > preco ? Number(item.preco_normal) : preco;
+            mapaUnicos.set(chaveUnica, {
+              ...item,
+              preco,
+              preco_normal: precoNormal,
+              desconto: calcularDescontoPercentual(preco, precoNormal),
+              ean: eanLimpo,
+              termo_busca: item.termo_busca ? String(item.termo_busca).trim() : '',
+              marca: item.marca ? String(item.marca).trim() : '',
+            });
+          }
+        }
+
+        state.produtos = Array.from(mapaUnicos.values());
+        state.ultimaAtualizacao = dataMaisRecente;
+
+        const setTermos = new Set();
+        state.produtos.forEach((p) => {
+          if (p.termo_busca) setTermos.add(p.termo_busca);
+        });
+        state.termosUnicos = Array.from(setTermos).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        statusText.textContent = `Conectado • ${state.produtos.length} ofertas reais de Joinville`;
+        document.getElementById('footer-ultima-atualizacao').textContent = `Última coleta registrada: ${formatarDataHora(state.ultimaAtualizacao)}`;
+        document.getElementById('badge-ofertas-count').textContent = state.produtos.length;
+
+        stateLoading.classList.add('hidden');
+        stateError.classList.add('hidden');
+
+        renderizarFiltrosCatalogo();
+        renderizarControlesTermosRapidos();
+        aplicarFiltrosCatalogo();
+        renderizarListaEComparacao();
+        trocarAba(state.abaAtiva);
+      } catch (erro) {
+        console.error('Erro ao carregar Supabase:', erro);
+        statusDot.className = 'w-2 h-2 rounded-full bg-red-500';
+        statusText.textContent = 'Erro de conexão';
+
+        stateLoading.classList.add('hidden');
+        viewComparar.classList.add('hidden');
+        viewExplorar.classList.add('hidden');
+        stateError.classList.remove('hidden');
+
+        document.getElementById('error-title').textContent = 'Não foi possível carregar os preços';
+        document.getElementById('error-message').textContent =
+          erro.message || 'Ocorreu uma falha de rede ao tentar se comunicar com o Supabase.';
+      } finally {
+        document.querySelectorAll('.refresh-icon').forEach((icon) => icon.classList.remove('animate-spin'));
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO
+    // =========================================================================
+    function trocarAba(aba) {
+      state.abaAtiva = aba;
+      const viewComparar = document.getElementById('view-comparar');
+      const viewExplorar = document.getElementById('view-explorar');
+      const btnComparar = document.getElementById('tab-btn-comparar');
+      const btnExplorar = document.getElementById('tab-btn-explorar');
+
+      if (state.produtos.length === 0) return;
+
+      if (aba === 'comparar') {
+        viewComparar.classList.remove('hidden');
+        viewExplorar.classList.add('hidden');
+        btnComparar.className =
+          'flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap transition';
+        btnExplorar.className =
+          'flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition';
+      } else {
+        viewComparar.classList.add('hidden');
+        viewExplorar.classList.remove('hidden');
+        btnExplorar.className =
+          'flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap transition';
+        btnComparar.className =
+          'flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition';
+      }
+    }
+
+    // =========================================================================
+    // CATÁLOGO
+    // =========================================================================
+    function renderizarFiltrosCatalogo() {
+      const mercados = ['Todos', ...MERCADOS_PADRAO];
+      const containerMercado = document.getElementById('filtros-mercado');
+      containerMercado.innerHTML = mercados
+        .map((m, idx) => {
+          const ativo = state.filtroMercado === m;
+          const classes = ativo
+            ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+          return `
+            <button
+              type="button"
+              data-filtro-mercado-idx="${idx}"
+              class="btn-filtro-mercado px-3 py-1.5 rounded-full text-xs font-semibold border transition ${classes}"
+            >
+              ${escaparHTML(m)}
+            </button>
+          `;
+        })
+        .join('');
+
+      const termos = ['Todos', ...state.termosUnicos];
+      const containerTermo = document.getElementById('filtros-termo');
+      containerTermo.innerHTML = termos
+        .map((t, idx) => {
+          const ativo = state.filtroTermo === t;
+          const classes = ativo
+            ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+          return `
+            <button
+              type="button"
+              data-filtro-termo-idx="${idx}"
+              class="btn-filtro-termo px-3 py-1.5 rounded-full text-xs font-semibold border transition ${classes}"
+            >
+              ${t === 'Todos' ? 'Todas as categorias' : escaparHTML(capitalizarTermo(t))}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function aplicarFiltrosCatalogo() {
+      const buscaInput = document.getElementById('input-busca');
+      const btnLimparBusca = document.getElementById('btn-limpar-busca');
+      const selectOrdenacao = document.getElementById('select-ordenacao');
+
+      state.busca = buscaInput.value.trim().toLowerCase();
+      state.ordenacao = selectOrdenacao.value;
+      btnLimparBusca.classList.toggle('hidden', state.busca === '');
+
+      let filtrados = state.produtos.filter((p) => {
+        if (state.filtroMercado !== 'Todos' && p.mercado !== state.filtroMercado) return false;
+        if (state.filtroTermo !== 'Todos' && p.termo_busca !== state.filtroTermo) return false;
+        if (state.busca) {
+          const texto = `${p.produto} ${p.marca} ${p.termo_busca} ${p.ean} ${p.mercado}`.toLowerCase();
+          if (!texto.includes(state.busca)) return false;
+        }
+        return true;
+      });
+
+      if (state.ordenacao === 'preco_asc') {
+        filtrados.sort((a, b) => a.preco - b.preco);
+      } else if (state.ordenacao === 'desconto_desc') {
+        filtrados.sort((a, b) => b.desconto - a.desconto || a.preco - b.preco);
+      } else if (state.ordenacao === 'nome_asc') {
+        filtrados.sort((a, b) => a.produto.localeCompare(b.produto, 'pt-BR'));
+      }
+
+      const temFiltroAtivo =
+        state.filtroMercado !== 'Todos' || state.filtroTermo !== 'Todos' || state.busca !== '';
+      document.getElementById('btn-reset-filtros').classList.toggle('hidden', !temFiltroAtivo);
+      document.getElementById('catalogo-contador').textContent = `Exibindo ${filtrados.length} ${
+        filtrados.length === 1 ? 'oferta' : 'ofertas'
+      }`;
+
+      const grid = document.getElementById('grid-produtos');
+      const vazio = document.getElementById('catalogo-vazio');
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = '';
+        vazio.classList.remove('hidden');
+        lucide.createIcons({ nodes: [vazio] });
+        return;
+      }
+
+      vazio.classList.add('hidden');
+
+      grid.innerHTML = filtrados
+        .map((p) => {
+          const estilo = obterEstiloMercado(p.mercado);
+          const temDesconto = p.desconto > 0;
+          const jaNaLista = state.lista.some(
+            (item) => item.tipo === 'especifico' && item.produtoId === p.id
+          );
+
+          return `
+            <article class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 transition group">
+              <div>
+                <div class="relative h-40 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden mb-3 p-3">
+                  ${
+                    p.imagem_url
+                      ? `<img
+                          src="${escaparHTML(p.imagem_url)}"
+                          alt="${escaparHTML(p.produto)}"
+                          loading="lazy"
+                          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                          class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
+                        />
+                        <div class="hidden flex-col items-center justify-center text-slate-300">
+                          <i data-lucide="shopping-bag" class="w-10 h-10"></i>
+                        </div>`
+                      : `<div class="flex flex-col items-center justify-center text-slate-300">
+                          <i data-lucide="shopping-bag" class="w-10 h-10"></i>
+                        </div>`
+                  }
+                  <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-xs ${estilo.badge}">
+                    ${escaparHTML(p.mercado)}
+                  </span>
+                  ${
+                    temDesconto
+                      ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shadow-xs">
+                          -${p.desconto}%
+                        </span>`
+                      : ''
+                  }
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 truncate">
+                    ${escaparHTML(p.marca || 'Marca não informada')}
+                  </span>
+                  ${
+                    p.termo_busca
+                      ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 shrink-0">
+                          ${escaparHTML(p.termo_busca)}
+                        </span>`
+                      : ''
+                  }
+                </div>
+
+                <h3 class="text-sm font-bold text-slate-900 line-clamp-2 min-h-[2.5rem] leading-snug" title="${escaparHTML(p.produto)}">
+                  ${escaparHTML(p.produto)}
+                </h3>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-100">
+                <div class="flex items-end justify-between gap-2 mb-3">
+                  <div>
+                    ${
+                      temDesconto
+                        ? `<p class="text-xs text-slate-400 line-through">${formatarMoeda(p.preco_normal)}</p>`
+                        : `<p class="text-xs text-transparent select-none">-</p>`
+                    }
+                    <p class="text-xl font-extrabold text-emerald-700 leading-none">
+                      ${formatarMoeda(p.preco)}
+                    </p>
+                  </div>
+
+                  ${
+                    p.link_produto
+                      ? `<a
+                          href="${escaparHTML(p.link_produto)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-emerald-600 transition"
+                        >
+                          <span>Ver no site</span>
+                          <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>`
+                      : ''
+                  }
+                </div>
+
+                <button
+                  type="button"
+                  data-add-produto-id="${p.id}"
+                  class="btn-add-produto w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 ${
+                    jaNaLista
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
+                  }"
+                >
+                  <i data-lucide="${jaNaLista ? 'check' : 'plus'}" class="w-4 h-4"></i>
+                  <span>${jaNaLista ? 'Adicionado (+1)' : 'Adicionar à Lista'}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons({ nodes: [grid] });
+    }
+
+    // =========================================================================
+    // LISTA E COMPARAÇÃO
+    // =========================================================================
+    function carregarListaStorage() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY_LISTA);
+        if (salvo) {
+          const parsed = JSON.parse(salvo);
+          if (Array.isArray(parsed)) state.lista = parsed;
+        }
+      } catch (e) {
+        state.lista = [];
+      }
+      atualizarContadorLista();
+    }
+
+    function salvarListaStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_LISTA, JSON.stringify(state.lista));
+      } catch (e) {}
+      atualizarContadorLista();
+    }
+
+    function atualizarContadorLista() {
+      const totalItens = state.lista.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+      document.getElementById('badge-lista-count').textContent = totalItens;
+    }
+
+    function renderizarControlesTermosRapidos() {
+      const select = document.getElementById('select-termo-rapido');
+      const chips = document.getElementById('chips-termos-rapidos');
+
+      select.innerHTML =
+        '<option value="">Selecione um item...</option>' +
+        state.termosUnicos
+          .map((t) => `<option value="${escaparHTML(t)}">${escaparHTML(capitalizarTermo(t))}</option>`)
+          .join('');
+
+      chips.innerHTML = state.termosUnicos
+        .slice(0, 8)
+        .map(
+          (t, idx) => `
+          <button
+            type="button"
+            data-chip-termo-idx="${idx}"
+            class="btn-chip-termo px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 text-xs font-medium transition"
+          >
+            + ${escaparHTML(capitalizarTermo(t))}
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function adicionarItemGenericoALista(termo) {
+      if (!termo) return;
+      const existente = state.lista.find(
+        (item) => item.tipo === 'generico' && item.termo_busca === termo
+      );
+      if (existente) {
+        existente.quantidade += 1;
+      } else {
+        state.lista.push({
+          uid: `gen_${termo}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          tipo: 'generico',
+          nome: capitalizarTermo(termo),
+          termo_busca: termo,
+          ean: '',
+          quantidade: 1,
+        });
+      }
+      salvarListaStorage();
+      renderizarListaEComparacao();
+      mostrarToast(`"${capitalizarTermo(termo)}" adicionado à lista!`);
+    }
+
+    function adicionarProdutoEspecificoALista(produtoId) {
+      const prod = state.produtos.find((p) => Number(p.id) === Number(produtoId));
+      if (!prod) return;
+
+      const existente = state.lista.find(
+        (item) =>
+          item.tipo === 'especifico' &&
+          ((prod.ean && item.ean === prod.ean) || Number(item.produtoId) === Number(prod.id))
+      );
+
+      if (existente) {
+        existente.quantidade += 1;
+      } else {
+        state.lista.push({
+          uid: `esp_${prod.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          tipo: 'especifico',
+          produtoId: prod.id,
+          nome: prod.produto,
+          marca: prod.marca,
+          termo_busca: prod.termo_busca,
+          ean: prod.ean,
+          imagem_url: prod.imagem_url,
+          quantidade: 1,
+        });
+      }
+
+      salvarListaStorage();
+      renderizarListaEComparacao();
+      aplicarFiltrosCatalogo();
+      mostrarToast(`"${prod.produto}" adicionado à lista!`);
+    }
+
+    function montarCestaBasica() {
+      if (state.termosUnicos.length === 0) {
+        mostrarToast('Nenhuma categoria encontrada no banco de dados.', 'info');
+        return;
+      }
+
+      let adicionados = 0;
+      state.termosUnicos.forEach((termo) => {
+        const jaExiste = state.lista.some(
+          (item) => item.tipo === 'generico' && item.termo_busca === termo
+        );
+        if (!jaExiste) {
+          state.lista.push({
+            uid: `gen_${termo}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            tipo: 'generico',
+            nome: capitalizarTermo(termo),
+            termo_busca: termo,
+            ean: '',
+            quantidade: 1,
+          });
+          adicionados++;
+        }
+      });
+
+      salvarListaStorage();
+      renderizarListaEComparacao();
+      mostrarToast(
+        adicionados > 0
+          ? `Cesta básica montada com ${adicionados} itens!`
+          : 'Todos os itens da cesta básica já estão na sua lista.'
+      );
+    }
+
+    function calcularComparacao() {
+      const resultadosPorMercado = MERCADOS_PADRAO.map((mercado) => {
+        const produtosDoMercado = state.produtos.filter((p) => p.mercado === mercado);
+        let total = 0;
+        let encontrados = 0;
+        const detalhes = [];
+
+        for (const itemLista of state.lista) {
+          let produtoMatch = null;
+          let statusMatch = 'indisponivel';
+
+          if (itemLista.tipo === 'generico') {
+            const candidatos = produtosDoMercado
+              .filter((p) => p.termo_busca === itemLista.termo_busca)
+              .sort((a, b) => a.preco - b.preco);
+            if (candidatos.length > 0) {
+              produtoMatch = candidatos[0];
+              statusMatch = 'generico';
+            }
+          } else {
+            if (itemLista.ean) {
+              const porEan = produtosDoMercado
+                .filter((p) => p.ean && p.ean === itemLista.ean)
+                .sort((a, b) => a.preco - b.preco);
+              if (porEan.length > 0) {
+                produtoMatch = porEan[0];
+                statusMatch = 'exato';
+              }
+            }
+            if (!produtoMatch) {
+              const porNome = produtosDoMercado
+                .filter((p) => p.produto.toLowerCase() === itemLista.nome.toLowerCase())
+                .sort((a, b) => a.preco - b.preco);
+              if (porNome.length > 0) {
+                produtoMatch = porNome[0];
+                statusMatch = 'exato';
+              }
+            }
+            if (!produtoMatch && itemLista.termo_busca) {
+              const similares = produtosDoMercado
+                .filter((p) => p.termo_busca === itemLista.termo_busca)
+                .sort((a, b) => a.preco - b.preco);
+              if (similares.length > 0) {
+                produtoMatch = similares[0];
+                statusMatch = 'similar';
+              }
+            }
+          }
+
+          if (produtoMatch) {
+            encontrados += 1;
+            const subtotal = produtoMatch.preco * itemLista.quantidade;
+            total += subtotal;
+            detalhes.push({ itemLista, produtoMatch, statusMatch, subtotal });
+          } else {
+            detalhes.push({ itemLista, produtoMatch: null, statusMatch: 'indisponivel', subtotal: 0 });
+          }
+        }
+
+        return {
+          mercado,
+          total,
+          encontrados,
+          totalLista: state.lista.length,
+          completo: encontrados === state.lista.length && state.lista.length > 0,
+          detalhes,
+        };
+      });
+
+      resultadosPorMercado.sort((a, b) => {
+        if (b.encontrados !== a.encontrados) return b.encontrados - a.encontrados;
+        return a.total - b.total;
+      });
+
+      // Cesta Mista + Roteiro por Mercado
+      let totalCestaMista = 0;
+      let encontradosMista = 0;
+      const roteiroPorMercado = {};
+
+      for (const itemLista of state.lista) {
+        let melhorEscolha = null;
+
+        for (const res of resultadosPorMercado) {
+          const det = res.detalhes.find((d) => d.itemLista.uid === itemLista.uid);
+          if (det && det.produtoMatch) {
+            if (!melhorEscolha || det.subtotal < melhorEscolha.subtotal) {
+              melhorEscolha = {
+                mercado: res.mercado,
+                itemLista,
+                produtoMatch: det.produtoMatch,
+                subtotal: det.subtotal,
+              };
+            }
+          }
+        }
+
+        if (melhorEscolha) {
+          totalCestaMista += melhorEscolha.subtotal;
+          encontradosMista += 1;
+          if (!roteiroPorMercado[melhorEscolha.mercado]) {
+            roteiroPorMercado[melhorEscolha.mercado] = {
+              mercado: melhorEscolha.mercado,
+              subtotalMercado: 0,
+              itens: [],
+            };
+          }
+          roteiroPorMercado[melhorEscolha.mercado].subtotalMercado += melhorEscolha.subtotal;
+          roteiroPorMercado[melhorEscolha.mercado].itens.push(melhorEscolha);
+        }
+      }
+
+      const roteiroOrdenado = Object.values(roteiroPorMercado).sort(
+        (a, b) => b.subtotalMercado - a.subtotalMercado
+      );
+
+      return {
+        resultadosPorMercado,
+        totalCestaMista,
+        encontradosMista,
+        roteiroOrdenado,
+      };
+    }
+
+    function obterSubtotalAtivo(comp) {
+      if (state.modoSelecaoCesta === 'mista') {
+        return comp.totalCestaMista;
+      }
+      return comp.resultadosPorMercado[0]?.total || 0;
+    }
+
+    function renderizarListaEComparacao() {
+      const listaContainer = document.getElementById('lista-itens-container');
+      const btnLimpar = document.getElementById('btn-limpar-lista');
+      const compVazia = document.getElementById('comparacao-vazia');
+      const compResultados = document.getElementById('comparacao-resultados');
+
+      btnLimpar.classList.toggle('hidden', state.lista.length === 0);
+
+      if (state.lista.length === 0) {
+        listaContainer.innerHTML = `<div class="py-6 text-center text-sm text-slate-400">Nenhum item adicionado ainda.</div>`;
+        compVazia.classList.remove('hidden');
+        compResultados.classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      listaContainer.innerHTML = state.lista
+        .map(
+          (item) => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
+                  item.tipo === 'generico'
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-blue-100 text-blue-700'
+                }">
+                  ${item.tipo === 'generico' ? 'Categoria' : 'Marca'}
+                </span>
+                <p class="text-sm font-semibold text-slate-800 truncate" title="${escaparHTML(item.nome)}">
+                  ${escaparHTML(item.nome)}
+                </p>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5 truncate">
+                ${item.tipo === 'especifico' && item.marca ? escaparHTML(item.marca) : 'Menor preço disponível em cada mercado'}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                data-uid="${escaparHTML(item.uid)}"
+                data-delta="-1"
+                class="btn-qtd w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition"
+                aria-label="Diminuir quantidade"
+              >
+                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+              </button>
+              <span class="w-6 text-center text-sm font-bold text-slate-800">${item.quantidade}</span>
+              <button
+                type="button"
+                data-uid="${escaparHTML(item.uid)}"
+                data-delta="1"
+                class="btn-qtd w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition"
+                aria-label="Aumentar quantidade"
+              >
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+              <button
+                type="button"
+                data-uid="${escaparHTML(item.uid)}"
+                class="btn-remover-item ml-1 w-7 h-7 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition"
+                aria-label="Remover item"
+              >
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      compVazia.classList.add('hidden');
+      compResultados.classList.remove('hidden');
+
+      const comp = calcularComparacao();
+      const { resultadosPorMercado, totalCestaMista, encontradosMista, roteiroOrdenado } = comp;
+      const vencedor = resultadosPorMercado[0];
+
+      const comparaveis = resultadosPorMercado.filter(
+        (r) => r.encontrados === vencedor.encontrados && r.encontrados > 0
+      );
+      const maisCaro = comparaveis.length > 1 ? comparaveis[comparaveis.length - 1] : null;
+      const economia = maisCaro ? maisCaro.total - vencedor.total : 0;
+      const economiaMista = vencedor.total > totalCestaMista ? vencedor.total - totalCestaMista : 0;
+
+      const vencedorSelecionado = state.modoSelecaoCesta === 'vencedor';
+      const mistaSelecionada = state.modoSelecaoCesta === 'mista';
+
+      // Card Vencedor (clicável)
+      const estiloVencedor = obterEstiloMercado(vencedor.mercado);
+      const cardVencedor = document.getElementById('card-vencedor');
+      cardVencedor.className = `bg-white rounded-2xl p-5 shadow-sm transition cursor-pointer select-none ${
+        vencedorSelecionado
+          ? 'border-2 border-emerald-500 ring-2 ring-emerald-500/15'
+          : 'border border-slate-200 hover:border-slate-300'
+      }`;
+      cardVencedor.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+            Melhor Opção ${vencedorSelecionado ? '• Ativo' : ''}
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${estiloVencedor.badge}">
+            ${escaparHTML(vencedor.mercado)}
+          </span>
+        </div>
+        <p class="text-3xl font-extrabold text-slate-900 mt-1">${formatarMoeda(vencedor.total)}</p>
+        <p class="text-xs text-slate-500 mt-1">
+          ${vencedor.encontrados} de ${vencedor.totalLista} itens encontrados
+        </p>
+        ${
+          economia > 0
+            ? `<div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
+                <span>Economia de ${formatarMoeda(economia)} vs ${escaparHTML(maisCaro.mercado)}</span>
+              </div>`
+            : `<div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-medium">
+                <span>Melhor preço único encontrado</span>
+              </div>`
+        }
+      `;
+
+      // Card Cesta Mista (clicável)
+      const cardMista = document.getElementById('card-cesta-mista');
+      cardMista.className = `bg-white rounded-2xl p-5 shadow-sm transition cursor-pointer select-none ${
+        mistaSelecionada
+          ? 'border-2 border-emerald-500 ring-2 ring-emerald-500/15'
+          : 'border border-slate-200 hover:border-emerald-300'
+      }`;
+      cardMista.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider ${
+            mistaSelecionada ? 'text-emerald-700' : 'text-slate-500'
+          }">
+            <i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i>
+            Cesta Mista ${mistaSelecionada ? '• Selecionada' : '(Clique p/ ver)'}
+          </span>
+        </div>
+        <p class="text-3xl font-extrabold text-slate-900 mt-1">${formatarMoeda(totalCestaMista)}</p>
+        <p class="text-xs text-slate-500 mt-1">
+          Comprando cada item no mercado mais barato (${encontradosMista}/${state.lista.length} itens)
+        </p>
+        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold">
+          <i data-lucide="piggy-bank" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>${
+            economiaMista > 0
+              ? `Poupa mais ${formatarMoeda(economiaMista)} em relação ao ${escaparHTML(vencedor.mercado)}`
+              : `O ${escaparHTML(vencedor.mercado)} já tem o menor preço geral!`
+          }</span>
+        </div>
+      `;
+
+      // Painel Roteiro da Cesta Mista
+      const painelMista = document.getElementById('painel-cesta-mista');
+      if (mistaSelecionada) {
+        painelMista.classList.remove('hidden');
+        document.getElementById('mista-total-pill').textContent = `Total: ${formatarMoeda(totalCestaMista)}`;
+        document.getElementById('roteiro-cesta-mista-lista').innerHTML = roteiroOrdenado
+          .map((grupo) => {
+            const estilo = obterEstiloMercado(grupo.mercado);
+            return `
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/70">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${estilo.badge}">
+                    ${escaparHTML(grupo.mercado)}
+                  </span>
+                  <span class="text-sm font-extrabold text-slate-900">${formatarMoeda(grupo.subtotalMercado)}</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${grupo.itens
+                    .map(
+                      (det) => `
+                      <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-700 truncate" title="${escaparHTML(det.produtoMatch.produto)}">
+                          <strong>${det.itemLista.quantidade}x</strong> ${escaparHTML(det.produtoMatch.produto)}
+                        </span>
+                        <span class="font-bold text-slate-900 shrink-0">${formatarMoeda(det.subtotal)}</span>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      } else {
+        painelMista.classList.add('hidden');
+      }
+
+      // Ranking Detalhado por Mercado
+      const rankingContainer = document.getElementById('ranking-mercados-container');
+      rankingContainer.innerHTML = resultadosPorMercado
+        .map((res, idx) => {
+          const estilo = obterEstiloMercado(res.mercado);
+          const expandido =
+            state.mercadosExpandidos[res.mercado] !== undefined
+              ? state.mercadosExpandidos[res.mercado]
+              : idx === 0;
+
+          return `
+            <div class="bg-white border ${idx === 0 ? 'border-emerald-300' : 'border-slate-200'} rounded-2xl overflow-hidden shadow-xs">
+              <button
+                type="button"
+                data-mercado-idx="${idx}"
+                class="btn-toggle-mercado w-full px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition text-left"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                    idx === 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
+                  }">
+                    ${idx + 1}º
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${estilo.badge}">
+                        ${escaparHTML(res.mercado)}
+                      </span>
+                      <span class="text-xs font-medium ${
+                        res.completo ? 'text-emerald-600' : 'text-amber-600'
+                      }">
+                        ${res.encontrados}/${res.totalLista} itens
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 shrink-0">
+                  <div class="text-right">
+                    <p class="text-lg font-extrabold text-slate-900">${formatarMoeda(res.total)}</p>
+                  </div>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform ${
+                    expandido ? 'rotate-180' : ''
+                  }"></i>
+                </div>
+              </button>
+
+              ${
+                expandido
+                  ? `<div class="border-t border-slate-100 bg-slate-50/60 px-5 py-3 divide-y divide-slate-100">
+                      ${res.detalhes
+                        .map((det) => {
+                          if (!det.produtoMatch) {
+                            return `
+                              <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                                <div>
+                                  <p class="font-semibold text-slate-500">${escaparHTML(det.itemLista.nome)} (x${det.itemLista.quantidade})</p>
+                                  <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-red-50 text-red-600 font-semibold text-[10px]">
+                                    Indisponível neste mercado
+                                  </span>
+                                </div>
+                                <span class="font-semibold text-slate-400">—</span>
+                              </div>
+                            `;
+                          }
+
+                          const badgeStatus =
+                            det.statusMatch === 'similar'
+                              ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-[10px]">Similar mais barato</span>`
+                              : det.statusMatch === 'exato'
+                              ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Produto exato</span>`
+                              : `<span class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-600 font-semibold text-[10px]">Menor preço</span>`;
+
+                          return `
+                            <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+                              <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                  ${badgeStatus}
+                                  <p class="font-semibold text-slate-800 truncate" title="${escaparHTML(det.produtoMatch.produto)}">
+                                    ${escaparHTML(det.produtoMatch.produto)}
+                                  </p>
+                                </div>
+                                <p class="text-slate-500 mt-0.5">
+                                  ${escaparHTML(det.produtoMatch.marca || 'Sem marca')} • ${formatarMoeda(det.produtoMatch.preco)} un. × ${det.itemLista.quantidade}
+                                </p>
+                              </div>
+                              <div class="text-right shrink-0">
+                                <p class="font-bold text-slate-900">${formatarMoeda(det.subtotal)}</p>
+                              </div>
+                            </div>
+                          `;
+                        })
+                        .join('')}
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+
+      atualizarResumoPagamentoExterno(comp);
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // FORMAS DE PAGAMENTO (MODELO IFOOD)
+    // =========================================================================
+    function calcularTotaisPagamento(subtotal) {
+      const taxaEntrega = state.pagamento.entregaModo === 'entrega' ? TAXA_ENTREGA_JOINVILLE : 0;
+      const desconto = state.pagamento.cupomAplicado ? subtotal * 0.1 : 0;
+      const total = Math.max(0, subtotal + taxaEntrega - desconto);
+      return { subtotal, taxaEntrega, desconto, total };
+    }
+
+    function atualizarResumoPagamentoExterno(comp) {
+      const info = METODOS_INFO[state.pagamento.metodo] || METODOS_INFO.pix;
+      const subtotal = obterSubtotalAtivo(comp);
+      const { total } = calcularTotaisPagamento(subtotal);
+
+      let detalheExtra = '';
+      if (state.pagamento.metodo === 'credito' && Number(state.pagamento.parcelas) > 1) {
+        detalheExtra = ` • ${state.pagamento.parcelas}x de ${formatarMoeda(total / Number(state.pagamento.parcelas))}`;
+      } else if (
+        (state.pagamento.metodo === 'va_app' || state.pagamento.metodo === 'va_maquininha') &&
+        state.pagamento.bandeiraVa
+      ) {
+        detalheExtra = ` (${state.pagamento.bandeiraVa})`;
+      } else if (state.pagamento.metodo === 'dinheiro' && state.pagamento.trocoPara) {
+        detalheExtra = ` • Troco p/ ${state.pagamento.trocoPara}`;
+      }
+
+      document.getElementById('resumo-entrega-badge').textContent =
+        state.pagamento.entregaModo === 'entrega' ? 'Entrega Joinville' : 'Retirada na Loja';
+      document.getElementById('resumo-pagamento-texto').textContent =
+        `${info.titulo}${detalheExtra} • ${formatarMoeda(total)}`;
+      document.getElementById('resumo-pagamento-sub').textContent =
+        state.modoSelecaoCesta === 'mista'
+          ? 'Calculado sobre a Cesta Mista • Toque para editar'
+          : `Calculado sobre ${comp.resultadosPorMercado[0]?.mercado || 'melhor mercado'} • Toque para editar`;
+    }
+
+    function renderizarModalPagamento() {
+      const comp = state.lista.length > 0 ? calcularComparacao() : null;
+      const subtotal = comp ? obterSubtotalAtivo(comp) : 0;
+      const { taxaEntrega, desconto, total } = calcularTotaisPagamento(subtotal);
+
+      // Botões Entrega vs Retirada
+      document.querySelectorAll('.btn-entrega-modo').forEach((btn) => {
+        const ativo = btn.dataset.entrega === state.pagamento.entregaModo;
+        btn.className = `btn-entrega-modo p-3 rounded-2xl border text-left transition ${
+          ativo
+            ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/15'
+            : 'border-slate-200 bg-white hover:bg-slate-50'
+        }`;
+      });
+
+      // Abas Pagar pelo App vs Pagar na Entrega
+      document.querySelectorAll('.btn-canal-pagamento').forEach((btn) => {
+        const ativo = btn.dataset.canal === state.pagamento.canal;
+        btn.className = `btn-canal-pagamento py-2 px-3 rounded-lg text-xs font-bold transition ${
+          ativo ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+        }`;
+      });
+
+      document.getElementById('opcoes-canal-app').classList.toggle('hidden', state.pagamento.canal !== 'app');
+      document
+        .getElementById('opcoes-canal-entrega')
+        .classList.toggle('hidden', state.pagamento.canal !== 'entrega');
+
+      // Seleção do método
+      document.querySelectorAll('.btn-metodo-pagamento').forEach((btn) => {
+        const ativo = btn.dataset.metodo === state.pagamento.metodo;
+        btn.className = `btn-metodo-pagamento w-full p-3.5 rounded-2xl border flex items-center justify-between text-left transition ${
+          ativo
+            ? 'border-emerald-500 bg-emerald-50/60 ring-2 ring-emerald-500/15'
+            : 'border-slate-200 bg-white hover:bg-slate-50'
+        }`;
+      });
+
+      // Campos extras
+      document
+        .getElementById('campo-extra-credito')
+        .classList.toggle('hidden', state.pagamento.metodo !== 'credito');
+      document
+        .getElementById('campo-extra-va')
+        .classList.toggle(
+          'hidden',
+          state.pagamento.metodo !== 'va_app' && state.pagamento.metodo !== 'va_maquininha'
+        );
+      document
+        .getElementById('campo-extra-dinheiro')
+        .classList.toggle('hidden', state.pagamento.metodo !== 'dinheiro');
+
+      // Valores financeiros
+      document.getElementById('checkout-label-subtotal').textContent =
+        state.modoSelecaoCesta === 'mista' ? 'Subtotal (Cesta Mista)' : 'Subtotal da cesta';
+      document.getElementById('checkout-subtotal').textContent = formatarMoeda(subtotal);
+      document.getElementById('checkout-label-entrega').textContent =
+        state.pagamento.entregaModo === 'entrega' ? 'Taxa de entrega (Joinville)' : 'Retirada na loja';
+      document.getElementById('checkout-entrega').textContent =
+        taxaEntrega > 0 ? formatarMoeda(taxaEntrega) : 'Grátis';
+
+      const linhaDesc = document.getElementById('checkout-linha-desconto');
+      if (state.pagamento.cupomAplicado && desconto > 0) {
+        linhaDesc.classList.remove('hidden');
+        linhaDesc.classList.add('flex');
+        document.getElementById('checkout-desconto').textContent = `- ${formatarMoeda(desconto)}`;
+      } else {
+        linhaDesc.classList.add('hidden');
+        linhaDesc.classList.remove('flex');
+      }
+
+      document.getElementById('checkout-total').textContent = formatarMoeda(total);
+      document.getElementById('checkout-footer-total').textContent = formatarMoeda(total);
+      lucide.createIcons();
+    }
+
+    function abrirModalPagamento() {
+      if (state.lista.length === 0) {
+        mostrarToast('Adicione itens à lista antes de escolher o pagamento.', 'info');
+        return;
+      }
+      document.getElementById('checkout-confirmado-box').classList.add('hidden');
+      document.getElementById('input-parcelas').value = state.pagamento.parcelas;
+      document.getElementById('select-bandeira-va').value = state.pagamento.bandeiraVa;
+      document.getElementById('input-troco').value = state.pagamento.trocoPara;
+      renderizarModalPagamento();
+
+      const modal = document.getElementById('modal-pagamento');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function fecharModalPagamento() {
+      const modal = document.getElementById('modal-pagamento');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // EVENTOS GLOBAIS
+    // =========================================================================
+    function configurarEventos() {
+      document.querySelectorAll('.btn-refresh-data').forEach((btn) => {
+        btn.addEventListener('click', carregarDadosSupabase);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => trocarAba(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-cesta-basica').addEventListener('click', montarCestaBasica);
+
+      document.getElementById('btn-add-termo-select').addEventListener('click', () => {
+        const sel = document.getElementById('select-termo-rapido');
+        if (!sel.value) return;
+        adicionarItemGenericoALista(sel.value);
+        sel.value = '';
+      });
+
+      document.getElementById('chips-termos-rapidos').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-chip-termo');
+        if (!btn) return;
+        const idx = Number(btn.dataset.chipTermoIdx);
+        const termo = state.termosUnicos[idx];
+        if (termo) adicionarItemGenericoALista(termo);
+      });
+
+      document.getElementById('btn-limpar-lista').addEventListener('click', () => {
+        state.lista = [];
+        salvarListaStorage();
+        renderizarListaEComparacao();
+        aplicarFiltrosCatalogo();
+        mostrarToast('Lista de compras limpa.');
+      });
+
+      document.getElementById('lista-itens-container').addEventListener('click', (e) => {
+        const btnQtd = e.target.closest('.btn-qtd');
+        if (btnQtd) {
+          const uid = btnQtd.dataset.uid;
+          const delta = Number(btnQtd.dataset.delta);
+          const item = state.lista.find((i) => i.uid === uid);
+          if (!item) return;
+          item.quantidade += delta;
+          if (item.quantidade <= 0) {
+            state.lista = state.lista.filter((i) => i.uid !== uid);
+          }
+          salvarListaStorage();
+          renderizarListaEComparacao();
+          aplicarFiltrosCatalogo();
+          return;
+        }
+
+        const btnRem = e.target.closest('.btn-remover-item');
+        if (btnRem) {
+          const uid = btnRem.dataset.uid;
+          state.lista = state.lista.filter((i) => i.uid !== uid);
+          salvarListaStorage();
+          renderizarListaEComparacao();
+          aplicarFiltrosCatalogo();
+        }
+      });
+
+      // Seleção entre Melhor Opção e Cesta Mista
+      document.getElementById('card-vencedor').addEventListener('click', () => {
+        state.modoSelecaoCesta = 'vencedor';
+        renderizarListaEComparacao();
+      });
+
+      document.getElementById('card-cesta-mista').addEventListener('click', () => {
+        state.modoSelecaoCesta = 'mista';
+        renderizarListaEComparacao();
+        mostrarToast('Cesta Mista selecionada! Veja o roteiro por mercado abaixo.');
+      });
+
+      document.getElementById('ranking-mercados-container').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-toggle-mercado');
+        if (!btn) return;
+        const comp = calcularComparacao();
+        const idx = Number(btn.dataset.mercadoIdx);
+        const res = comp.resultadosPorMercado[idx];
+        if (!res) return;
+        const atual =
+          state.mercadosExpandidos[res.mercado] !== undefined
+            ? state.mercadosExpandidos[res.mercado]
+            : idx === 0;
+        state.mercadosExpandidos[res.mercado] = !atual;
+        renderizarListaEComparacao();
+      });
+
+      // Catálogo
+      document.getElementById('input-busca').addEventListener('input', aplicarFiltrosCatalogo);
+      document.getElementById('select-ordenacao').addEventListener('change', aplicarFiltrosCatalogo);
+
+      document.getElementById('btn-limpar-busca').addEventListener('click', () => {
+        document.getElementById('input-busca').value = '';
+        aplicarFiltrosCatalogo();
+      });
+
+      const resetFiltros = () => {
+        state.filtroMercado = 'Todos';
+        state.filtroTermo = 'Todos';
+        document.getElementById('input-busca').value = '';
+        document.getElementById('select-ordenacao').value = 'preco_asc';
+        renderizarFiltrosCatalogo();
+        aplicarFiltrosCatalogo();
+      };
+
+      document.getElementById('btn-reset-filtros').addEventListener('click', resetFiltros);
+      document.getElementById('btn-mostrar-todas').addEventListener('click', resetFiltros);
+
+      document.getElementById('filtros-mercado').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-filtro-mercado');
+        if (!btn) return;
+        const opcoes = ['Todos', ...MERCADOS_PADRAO];
+        const escolhido = opcoes[Number(btn.dataset.filtroMercadoIdx)];
+        if (escolhido) {
+          state.filtroMercado = escolhido;
+          renderizarFiltrosCatalogo();
+          aplicarFiltrosCatalogo();
+        }
+      });
+
+      document.getElementById('filtros-termo').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-filtro-termo');
+        if (!btn) return;
+        const opcoes = ['Todos', ...state.termosUnicos];
+        const escolhido = opcoes[Number(btn.dataset.filtroTermoIdx)];
+        if (escolhido) {
+          state.filtroTermo = escolhido;
+          renderizarFiltrosCatalogo();
+          aplicarFiltrosCatalogo();
+        }
+      });
+
+      document.getElementById('grid-produtos').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-add-produto');
+        if (!btn) return;
+        adicionarProdutoEspecificoALista(Number(btn.dataset.addProdutoId));
+      });
+
+      // Modal Pagamento
+      document.getElementById('btn-abrir-pagamento').addEventListener('click', abrirModalPagamento);
+      document.getElementById('btn-fechar-pagamento').addEventListener('click', fecharModalPagamento);
+
+      document.getElementById('modal-pagamento').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-pagamento') fecharModalPagamento();
+      });
+
+      document.querySelectorAll('.btn-entrega-modo').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.pagamento.entregaModo = btn.dataset.entrega;
+          renderizarModalPagamento();
+        });
+      });
+
+      document.querySelectorAll('.btn-canal-pagamento').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const canal = btn.dataset.canal;
+          state.pagamento.canal = canal;
+          const primeiroMetodo = canal === 'app' ? 'pix' : 'maquininha_credito';
+          if (METODOS_INFO[state.pagamento.metodo]?.canal !== canal) {
+            state.pagamento.metodo = primeiroMetodo;
+          }
+          renderizarModalPagamento();
+        });
+      });
+
+      document.querySelectorAll('.btn-metodo-pagamento').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.pagamento.metodo = btn.dataset.metodo;
+          renderizarModalPagamento();
+        });
+      });
+
+      document.getElementById('select-parcelas').addEventListener('change', (e) => {
+        state.pagamento.parcelas = e.target.value;
+      });
+
+      document.getElementById('select-bandeira-va').addEventListener('change', (e) => {
+        state.pagamento.bandeiraVa = e.target.value;
+      });
+
+      document.getElementById('input-troco').addEventListener('input', (e) => {
+        state.pagamento.trocoPara = e.target.value.trim();
+      });
+
+      document.getElementById('btn-aplicar-cupom').addEventListener('click', () => {
+        const cod = document.getElementById('input-cupom').value.trim().toUpperCase();
+        const fb = document.getElementById('cupom-feedback');
+        fb.classList.remove('hidden');
+        if (cod === 'JOINVILLE10') {
+          state.pagamento.cupomAplicado = true;
+          fb.className = 'text-xs mt-1.5 text-emerald-700 font-semibold';
+          fb.textContent = 'Cupom JOINVILLE10 aplicado: 10% de desconto na cesta!';
+          mostrarToast('Cupom JOINVILLE10 aplicado!');
+        } else {
+          state.pagamento.cupomAplicado = false;
+          fb.className = 'text-xs mt-1.5 text-red-600 font-medium';
+          fb.textContent = 'Cupom inválido. Use JOINVILLE10 para testar.';
+        }
+        renderizarModalPagamento();
+      });
+
+      document.getElementById('btn-confirmar-pagamento').addEventListener('click', () => {
+        const comp = calcularComparacao();
+        const subtotal = obterSubtotalAtivo(comp);
+        const { total } = calcularTotaisPagamento(subtotal);
+        const info = METODOS_INFO[state.pagamento.metodo] || METODOS_INFO.pix;
+
+        const box = document.getElementById('checkout-confirmado-box');
+        box.classList.remove('hidden');
+
+        const modoTexto =
+          state.pagamento.entregaModo === 'entrega' ? 'Entrega em Joinville' : 'Retirada na Loja';
+        const cestaTexto =
+          state.modoSelecaoCesta === 'mista'
+            ? 'Cesta Mista (economia máxima)'
+            : `Compra única no ${comp.resultadosPorMercado[0]?.mercado || 'melhor mercado'}`;
+
+        document.getElementById('confirmado-titulo').textContent = `${info.titulo} selecionado!`;
+        document.getElementById('confirmado-detalhe').textContent =
+          `${cestaTexto} • ${modoTexto} • Total: ${formatarMoeda(total)}.`;
+
+        document
+          .getElementById('pix-copia-cola-area')
+          .classList.toggle('hidden', state.pagamento.metodo !== 'pix');
+
+        if (state.lista.length > 0) {
+          renderizarListaEComparacao();
+        }
+        lucide.createIcons({ nodes: [box] });
+        mostrarToast(`Pagamento via ${info.titulo} confirmado!`);
+      });
+
+      document.getElementById('btn-copiar-pix').addEventListener('click', async () => {
+        const code = document.getElementById('input-pix-code').value;
+        try {
+          await navigator.clipboard.writeText(code);
+          mostrarToast('Código Pix Copia e Cola copiado!');
+        } catch (e) {
+          mostrarToast('Selecione e copie o código Pix acima.', 'info');
+        }
+      });
+
+      document.getElementById('btn-copiar-resumo-pedido').addEventListener('click', async () => {
+        const comp = calcularComparacao();
+        const subtotal = obterSubtotalAtivo(comp);
+        const { total } = calcularTotaisPagamento(subtotal);
+        const info = METODOS_INFO[state.pagamento.metodo] || METODOS_INFO.pix;
+        const itensTexto = state.lista
+          .map((i) => `• ${i.quantidade}x ${i.nome}`)
+          .join('\n');
+
+        const resumo = [
+          `*EconomizaJá Joinville*`,
+          `Estratégia: ${state.modoSelecaoCesta === 'mista' ? 'Cesta Mista' : comp.resultadosPorMercado[0]?.mercado}`,
+          `Recebimento: ${state.pagamento.entregaModo === 'entrega' ? 'Entrega Joinville' : 'Retirada na Loja'}`,
+          `Pagamento: ${info.titulo}`,
+          `Total estimado: *${formatarMoeda(total)}*`,
+          ``,
+          `Itens:`,
+          itensTexto,
+        ].join('\n');
+
+        try {
+          await navigator.clipboard.writeText(resumo);
+          mostrarToast('Resumo copiado para colar no WhatsApp!');
+        } catch (e) {
+          mostrarToast('Não foi possível copiar automaticamente.', 'info');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      configurarEventos();
+      carregarListaStorage();
+      carregarDadosSupabase();
+    });
+  </script>
+</body>
+</html>
