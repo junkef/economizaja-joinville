@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EconomizaJá Joinville • Comparador de Supermercados</title>
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,7 +24,6 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    /* Barra de rolagem discreta para chips no mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -43,27 +39,23 @@
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
-        <!-- Logo e Identidade -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
               <i data-lucide="shopping-cart" class="w-5 h-5"></i>
             </div>
             <div>
-              <div class="flex items-center gap-2">
-                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
-                  EconomizaJá <span class="text-emerald-600">Joinville</span>
-                </h1>
-              </div>
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+                EconomizaJá <span class="text-emerald-600">Joinville</span>
+              </h1>
               <p class="text-xs text-slate-500 mt-0.5">Comparador real de supermercados • SC</p>
             </div>
           </div>
 
-          <!-- Botão Atualizar (Mobile) -->
           <button
             id="btn-refresh-mobile"
-            onclick="carregarDadosSupabase()"
-            class="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition"
+            type="button"
+            class="btn-refresh-data sm:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition"
             title="Atualizar dados do Supabase"
           >
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 refresh-icon"></i>
@@ -71,7 +63,6 @@
           </button>
         </div>
 
-        <!-- Status de Conexão + Botão Atualizar (Desktop) -->
         <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3">
           <div id="status-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600">
             <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -80,8 +71,8 @@
 
           <button
             id="btn-refresh-desktop"
-            onclick="carregarDadosSupabase()"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 active:scale-95 transition shadow-xs"
+            type="button"
+            class="btn-refresh-data hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 active:scale-95 transition shadow-xs"
           >
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 refresh-icon"></i>
             <span>Atualizar Dados</span>
@@ -93,8 +84,9 @@
       <nav class="flex items-center gap-2 -mb-px overflow-x-auto no-scrollbar">
         <button
           id="tab-btn-comparar"
-          onclick="trocarAba('comparar')"
-          class="flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap transition"
+          type="button"
+          data-tab="comparar"
+          class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap transition"
         >
           <i data-lucide="scale" class="w-4 h-4"></i>
           <span>Comparar Lista</span>
@@ -103,8 +95,9 @@
 
         <button
           id="tab-btn-explorar"
-          onclick="trocarAba('explorar')"
-          class="flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition"
+          type="button"
+          data-tab="explorar"
+          class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition"
         >
           <i data-lucide="store" class="w-4 h-4"></i>
           <span>Explorar Ofertas</span>
@@ -117,7 +110,7 @@
   <!-- Container Principal -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- Estado de Carregamento -->
+    <!-- Carregamento -->
     <div id="state-loading" class="py-16 flex flex-col items-center justify-center text-center">
       <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-4">
         <i data-lucide="loader-2" class="w-6 h-6 text-emerald-600 animate-spin"></i>
@@ -126,7 +119,7 @@
       <p class="text-sm text-slate-500 mt-1 max-w-md">Conectando ao Supabase e removendo duplicatas para mostrar apenas as ofertas mais recentes.</p>
     </div>
 
-    <!-- Estado de Erro ou Tabela Vazia -->
+    <!-- Erro ou Tabela Vazia -->
     <div id="state-error" class="hidden py-12">
       <div class="max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 text-center shadow-sm">
         <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
@@ -137,8 +130,8 @@
           Verifique sua conexão com a internet ou se a tabela no Supabase possui registros disponíveis.
         </p>
         <button
-          onclick="carregarDadosSupabase()"
-          class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition active:scale-95"
+          type="button"
+          class="btn-refresh-data mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition active:scale-95"
         >
           <i data-lucide="refresh-cw" class="w-4 h-4"></i>
           <span>Tentar Novamente</span>
@@ -150,7 +143,7 @@
     <!-- ABA 1: MINHA LISTA & COMPARADOR INTELIGENTE               -->
     <!-- ========================================================= -->
     <section id="view-comparar" class="hidden space-y-6">
-      <!-- Banner de Ação Rápida -->
+      <!-- Banner -->
       <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm mb-2">
@@ -159,12 +152,13 @@
           </span>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Descubra onde sua compra sai mais barata</h2>
           <p class="text-sm text-emerald-50 mt-1 max-w-2xl">
-            Adicione itens genéricos da cesta básica ou escolha marcas específicas no catálogo. Nós calculamos o total em cada mercado de Joinville.
+            Escolha entre comprar em um único mercado ou montar a <strong>Cesta Mista</strong> no menor preço de cada item, e simule o pagamento no estilo iFood.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
-            onclick="montarCestaBasica()"
+            id="btn-cesta-basica"
+            type="button"
             class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 font-bold text-sm shadow-sm transition active:scale-95"
           >
             <span>⚡ Montar Cesta Básica (1 clique)</span>
@@ -172,10 +166,8 @@
         </div>
       </div>
 
-      <!-- Layout Principal: Esquerda (Minha Lista) | Direita (Resultados da Comparação) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Coluna Esquerda: Gerenciador da Lista -->
+        <!-- Coluna Esquerda: Minha Lista -->
         <div class="lg:col-span-5 space-y-4">
           <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
             <div class="flex items-center justify-between mb-4">
@@ -185,14 +177,13 @@
               </div>
               <button
                 id="btn-limpar-lista"
-                onclick="limparLista()"
+                type="button"
                 class="hidden text-xs font-semibold text-slate-400 hover:text-red-600 transition"
               >
                 Limpar lista
               </button>
             </div>
 
-            <!-- Adicionar Item Genérico por termo_busca -->
             <div class="mb-4 pb-4 border-b border-slate-100">
               <label for="select-termo-rapido" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
                 Adicionar item rápido (menor preço da categoria)
@@ -205,25 +196,21 @@
                   <option value="">Selecione um item...</option>
                 </select>
                 <button
-                  onclick="adicionarTermoDoSelect()"
+                  id="btn-add-termo-select"
+                  type="button"
                   class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition active:scale-95 shrink-0"
                 >
                   Adicionar
                 </button>
               </div>
-              <!-- Chips rápidos dos termos disponíveis -->
               <div id="chips-termos-rapidos" class="flex flex-wrap gap-1.5 mt-2.5"></div>
             </div>
 
-            <!-- Lista de Itens Selecionados -->
-            <div id="lista-itens-container" class="space-y-2.5">
-              <!-- Renderizado via JS -->
-            </div>
+            <div id="lista-itens-container" class="space-y-2.5"></div>
 
-            <!-- Atalho para explorar catálogo -->
             <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
               <span>Quer escolher uma marca específica?</span>
-              <button onclick="trocarAba('explorar')" class="font-semibold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1">
+              <button type="button" data-tab="explorar" class="tab-btn font-semibold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1">
                 <span>Explorar Ofertas</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
@@ -233,7 +220,6 @@
 
         <!-- Coluna Direita: Resultados da Comparação -->
         <div class="lg:col-span-7 space-y-5">
-          <!-- Estado vazio da comparação -->
           <div id="comparacao-vazia" class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
             <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
               <i data-lucide="shopping-basket" class="w-7 h-7"></i>
@@ -244,19 +230,54 @@
             </p>
           </div>
 
-          <!-- Container de Resultados -->
           <div id="comparacao-resultados" class="hidden space-y-5">
-            <!-- Cards de Destaque: Vencedor + Cesta Mista -->
+            <!-- Cards Selecionáveis: Melhor Opção vs Cesta Mista -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Card Vencedor -->
-              <div id="card-vencedor" class="bg-white border-2 border-emerald-500 rounded-2xl p-5 shadow-sm relative overflow-hidden">
-                <!-- Preenchido via JS -->
+              <div id="card-vencedor" class="bg-white rounded-2xl p-5 shadow-sm transition"></div>
+              <div id="card-cesta-mista" class="bg-white rounded-2xl p-5 shadow-sm transition"></div>
+            </div>
+
+            <!-- Barra de Resumo de Pagamento & Checkout estilo iFood -->
+            <div id="barra-pagamento-resumo" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <i data-lucide="credit-card" class="w-4 h-4 text-emerald-600"></i>
+                    Pagamento Selecionado
+                  </span>
+                  <span id="resumo-entrega-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+                    Entrega Joinville
+                  </span>
+                </div>
+                <p id="resumo-pagamento-texto" class="text-sm font-bold text-slate-900">Pix Instantâneo • Aprovação imediata</p>
+                <p id="resumo-pagamento-sub" class="text-xs text-slate-500">Toque para alterar método, vale-alimentação ou troco</p>
               </div>
 
-              <!-- Card Cesta Mista (Economia Máxima) -->
-              <div id="card-cesta-mista" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                <!-- Preenchido via JS -->
+              <button
+                id="btn-abrir-pagamento"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition active:scale-95 shrink-0"
+              >
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+                <span>Escolher Pagamento</span>
+              </button>
+            </div>
+
+            <!-- Painel Dinâmico: Roteiro da Cesta Mista (quando selecionada) -->
+            <div id="painel-cesta-mista" class="hidden bg-white border-2 border-emerald-500 rounded-2xl p-5 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+                <div>
+                  <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    <i data-lucide="route" class="w-3.5 h-3.5"></i>
+                    Roteiro Inteligente Selecionado
+                  </span>
+                  <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Onde comprar cada item para pagar menos</h3>
+                </div>
+                <span id="mista-total-pill" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold self-start sm:self-auto">
+                  Total: R$ 0,00
+                </span>
               </div>
+              <div id="roteiro-cesta-mista-lista" class="space-y-3"></div>
             </div>
 
             <!-- Detalhamento por Mercado -->
@@ -268,13 +289,10 @@
                 </h3>
                 <span class="text-xs text-slate-500">Clique em um mercado para expandir</span>
               </div>
-              <div id="ranking-mercados-container" class="space-y-3">
-                <!-- Renderizado via JS -->
-              </div>
+              <div id="ranking-mercados-container" class="space-y-3"></div>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -282,22 +300,19 @@
     <!-- ABA 2: EXPLORAR OFERTAS (CATÁLOGO COMPLETO)               -->
     <!-- ========================================================= -->
     <section id="view-explorar" class="hidden space-y-5">
-      <!-- Painel de Busca e Filtros -->
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row gap-3">
-          <!-- Input de Busca -->
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input
               id="input-busca"
               type="text"
-              oninput="aplicarFiltrosCatalogo()"
               placeholder="Buscar por produto, marca, categoria ou código de barras (EAN)..."
               class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
             />
             <button
               id="btn-limpar-busca"
-              onclick="limparBusca()"
+              type="button"
               class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
               title="Limpar busca"
             >
@@ -305,12 +320,10 @@
             </button>
           </div>
 
-          <!-- Seletor de Ordenação -->
           <div class="flex items-center gap-2 shrink-0">
             <label for="select-ordenacao" class="text-xs font-semibold text-slate-500 whitespace-nowrap">Ordenar:</label>
             <select
               id="select-ordenacao"
-              onchange="aplicarFiltrosCatalogo()"
               class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
             >
               <option value="preco_asc">Menor Preço</option>
@@ -320,1133 +333,29 @@
           </div>
         </div>
 
-        <!-- Filtros por Mercado -->
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-semibold text-slate-500 mr-1">Mercado:</span>
           <div id="filtros-mercado" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Filtros por Categoria / Termo de Busca -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
           <span class="text-xs font-semibold text-slate-500 mr-1">Categoria:</span>
           <div id="filtros-termo" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
-      <!-- Barra de Resumo dos Resultados -->
       <div class="flex items-center justify-between text-sm text-slate-600">
         <p id="catalogo-contador" class="font-medium">Exibindo 0 ofertas</p>
         <button
           id="btn-reset-filtros"
-          onclick="resetarFiltrosCatalogo()"
+          type="button"
           class="hidden text-xs font-semibold text-emerald-600 hover:text-emerald-700"
         >
           Limpar filtros
         </button>
       </div>
 
-      <!-- Grade de Produtos -->
-      <div id="grid-produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <!-- Renderizado via JS -->
-      </div>
+      <div id="grid-produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
 
-      <!-- Estado vazio da busca -->
       <div id="catalogo-vazio" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center shadow-sm">
-        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
-        <h3 class="text-base font-bold text-slate-800">Nenhuma oferta encontrada</h3>
-        <p class="text-sm text-slate-500 mt-1">Tente ajustar os filtros ou buscar por outro termo.</p>
-        <button
-          onclick="resetarFiltrosCatalogo()"
-          class="mt-4 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
-        >
-          Mostrar todas as ofertas
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Rodapé -->
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p><strong>EconomizaJá Joinville</strong> • Dados reais coletados em supermercados de Joinville, SC.</p>
-      <p id="footer-ultima-atualizacao">Aguardando sincronização...</p>
-    </div>
-  </footer>
-
-  <!-- Toast de Notificação -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <script>
-    // =========================================================================
-    // 1. CONFIGURAÇÕES E CONSTANTES
-    // =========================================================================
-    const SUPABASE_ENDPOINT =
-      'https://ceshzikdpujrpngjyjcm.supabase.co/rest/v1/precos_joinville?select=*&order=coletado_em.desc&limit=2000';
-    const SUPABASE_KEY = 'sb_publishable_SouCTuFqj0NaFnjqBtbdYA_kfa-F-2S';
-    const STORAGE_KEY_LISTA = 'economizaja_joinville_lista_v1';
-
-    const MERCADOS_PADRAO = ['Giassi', 'Bistek', 'Cooper', "Sam's Club"];
-
-    // Configuração visual de badges por mercado
-    const ESTILOS_MERCADO = {
-      'Giassi': {
-        badge: 'bg-blue-600 text-white',
-        soft: 'bg-blue-50 text-blue-700 border-blue-200',
-        dot: 'bg-blue-600',
-      },
-      'Bistek': {
-        badge: 'bg-red-600 text-white',
-        soft: 'bg-red-50 text-red-700 border-red-200',
-        dot: 'bg-red-600',
-      },
-      'Cooper': {
-        badge: 'bg-green-600 text-white',
-        soft: 'bg-green-50 text-green-700 border-green-200',
-        dot: 'bg-green-600',
-      },
-      "Sam's Club": {
-        badge: 'bg-indigo-600 text-white',
-        soft: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-        dot: 'bg-indigo-600',
-      },
-    };
-
-    // Estado global da aplicação
-    const state = {
-      produtos: [],           // Dados deduplicados
-      termosUnicos: [],       // Valores únicos de termo_busca
-      ultimaAtualizacao: null,
-      abaAtiva: 'comparar',
-      filtroMercado: 'Todos',
-      filtroTermo: 'Todos',
-      ordenacao: 'preco_asc',
-      busca: '',
-      lista: [],              // Itens da lista de compras
-      mercadosExpandidos: {}, // Controle de expansão dos cards de ranking
-    };
-
-    // =========================================================================
-    // 2. UTILITÁRIOS
-    // =========================================================================
-    function formatarMoeda(valor) {
-      return Number(valor || 0).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-      });
-    }
-
-    function formatarDataHora(isoString) {
-      if (!isoString) return '—';
-      const data = new Date(isoString);
-      if (isNaN(data.getTime())) return '—';
-      return data.toLocaleString('pt-BR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-    }
-
-    function escaparHTML(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function capitalizarTermo(termo) {
-      if (!termo) return '';
-      return termo.charAt(0).toUpperCase() + termo.slice(1);
-    }
-
-    function obterEstiloMercado(mercado) {
-      return (
-        ESTILOS_MERCADO[mercado] || {
-          badge: 'bg-slate-700 text-white',
-          soft: 'bg-slate-100 text-slate-700 border-slate-200',
-          dot: 'bg-slate-600',
-        }
-      );
-    }
-
-    function calcularDescontoPercentual(preco, precoNormal) {
-      const p = Number(preco);
-      const pn = Number(precoNormal);
-      if (!pn || pn <= p || p <= 0) return 0;
-      return Math.round(((pn - p) / pn) * 100);
-    }
-
-    function mostrarToast(mensagem, tipo = 'success') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const bg =
-        tipo === 'success'
-          ? 'bg-slate-900 text-white border-slate-800'
-          : 'bg-amber-600 text-white border-amber-700';
-
-      el.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${bg}`;
-      el.innerHTML = `
-        <i data-lucide="${tipo === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-        <span>${escaparHTML(mensagem)}</span>
-      `;
-      container.appendChild(el);
-      lucide.createIcons({ nodes: [el] });
-
-      requestAnimationFrame(() => {
-        el.classList.remove('translate-y-2', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        el.classList.add('translate-y-2', 'opacity-0');
-        setTimeout(() => el.remove(), 300);
-      }, 2600);
-    }
-
-    // =========================================================================
-    // 3. CONEXÃO COM SUPABASE E DEDUPLICAÇÃO
-    // =========================================================================
-    async function carregarDadosSupabase() {
-      const stateLoading = document.getElementById('state-loading');
-      const stateError = document.getElementById('state-error');
-      const viewComparar = document.getElementById('view-comparar');
-      const viewExplorar = document.getElementById('view-explorar');
-      const statusDot = document.getElementById('status-dot');
-      const statusText = document.getElementById('status-text');
-
-      // Animação nos ícones de atualizar
-      document.querySelectorAll('.refresh-icon').forEach((icon) => icon.classList.add('animate-spin'));
-      statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-      statusText.textContent = 'Sincronizando preços...';
-
-      if (state.produtos.length === 0) {
-        stateLoading.classList.remove('hidden');
-        stateError.classList.add('hidden');
-        viewComparar.classList.add('hidden');
-        viewExplorar.classList.add('hidden');
-      }
-
-      try {
-        const resposta = await fetch(SUPABASE_ENDPOINT, {
-          method: 'GET',
-          headers: {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
-            'Content-Type': 'application/json',
-          },
-        });
-
-        if (!resposta.ok) {
-          throw new Error(`Erro HTTP ${resposta.status} ao consultar o Supabase.`);
-        }
-
-        const dadosBrutos = await resposta.json();
-
-        if (!Array.isArray(dadosBrutos) || dadosBrutos.length === 0) {
-          throw new Error('A tabela precos_joinville está vazia no momento. Execute o script de coleta para popular as ofertas.');
-        }
-
-        // Ordena explicitamente por coletado_em DESC e depois id DESC para garantir o mais recente primeiro
-        dadosBrutos.sort((a, b) => {
-          const dataA = a.coletado_em ? new Date(a.coletado_em).getTime() : 0;
-          const dataB = b.coletado_em ? new Date(b.coletado_em).getTime() : 0;
-          if (dataB !== dataA) return dataB - dataA;
-          return (Number(b.id) || 0) - (Number(a.id) || 0);
-        });
-
-        // Deduplicação por mercado + (ean se existir e não for vazio, senão produto)
-        const mapaUnicos = new Map();
-        let dataMaisRecente = null;
-
-        for (const item of dadosBrutos) {
-          const preco = Number(item.preco);
-          if (!item.mercado || !item.produto || isNaN(preco) || preco <= 0) continue;
-
-          if (!dataMaisRecente && item.coletado_em) {
-            dataMaisRecente = item.coletado_em;
-          }
-
-          const eanLimpo = item.ean ? String(item.ean).trim() : '';
-          const chaveProduto = eanLimpo !== '' ? `ean:${eanLimpo}` : `nome:${String(item.produto).trim().toLowerCase()}`;
-          const chaveUnica = `${item.mercado.trim()}|${chaveProduto}`;
-
-          if (!mapaUnicos.has(chaveUnica)) {
-            const precoNormal = Number(item.preco_normal) > preco ? Number(item.preco_normal) : preco;
-            mapaUnicos.set(chaveUnica, {
-              ...item,
-              preco,
-              preco_normal: precoNormal,
-              desconto: calcularDescontoPercentual(preco, precoNormal),
-              ean: eanLimpo,
-              termo_busca: item.termo_busca ? String(item.termo_busca).trim() : '',
-              marca: item.marca ? String(item.marca).trim() : '',
-            });
-          }
-        }
-
-        state.produtos = Array.from(mapaUnicos.values());
-        state.ultimaAtualizacao = dataMaisRecente;
-
-        // Extrair termos únicos de busca
-        const setTermos = new Set();
-        state.produtos.forEach((p) => {
-          if (p.termo_busca) setTermos.add(p.termo_busca);
-        });
-        state.termosUnicos = Array.from(setTermos).sort((a, b) => a.localeCompare(b, 'pt-BR'));
-
-        // Atualizar indicadores de status
-        const dataFormatada = formatarDataHora(state.ultimaAtualizacao);
-        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        statusText.textContent = `Conectado • ${state.produtos.length} ofertas reais de Joinville`;
-        document.getElementById('footer-ultima-atualizacao').textContent = `Última coleta registrada: ${dataFormatada}`;
-        document.getElementById('badge-ofertas-count').textContent = state.produtos.length;
-
-        // Ocultar loading/erro e renderizar interface
-        stateLoading.classList.add('hidden');
-        stateError.classList.add('hidden');
-
-        renderizarFiltrosCatalogo();
-        renderizarControlesTermosRapidos();
-        aplicarFiltrosCatalogo();
-        renderizarListaEComparacao();
-        trocarAba(state.abaAtiva);
-      } catch (erro) {
-        console.error('Erro ao carregar Supabase:', erro);
-        statusDot.className = 'w-2 h-2 rounded-full bg-red-500';
-        statusText.textContent = 'Erro de conexão';
-
-        stateLoading.classList.add('hidden');
-        viewComparar.classList.add('hidden');
-        viewExplorar.classList.add('hidden');
-        stateError.classList.remove('hidden');
-
-        document.getElementById('error-title').textContent = 'Não foi possível carregar os preços';
-        document.getElementById('error-message').textContent =
-          erro.message || 'Ocorreu uma falha de rede ao tentar se comunicar com o Supabase.';
-      } finally {
-        document.querySelectorAll('.refresh-icon').forEach((icon) => icon.classList.remove('animate-spin'));
-        lucide.createIcons();
-      }
-    }
-
-    // =========================================================================
-    // 4. NAVEGAÇÃO POR ABAS
-    // =========================================================================
-    function trocarAba(aba) {
-      state.abaAtiva = aba;
-      const viewComparar = document.getElementById('view-comparar');
-      const viewExplorar = document.getElementById('view-explorar');
-      const btnComparar = document.getElementById('tab-btn-comparar');
-      const btnExplorar = document.getElementById('tab-btn-explorar');
-
-      if (state.produtos.length === 0) return;
-
-      if (aba === 'comparar') {
-        viewComparar.classList.remove('hidden');
-        viewExplorar.classList.add('hidden');
-        btnComparar.className =
-          'flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap transition';
-        btnExplorar.className =
-          'flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition';
-      } else {
-        viewComparar.classList.add('hidden');
-        viewExplorar.classList.remove('hidden');
-        btnExplorar.className =
-          'flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap transition';
-        btnComparar.className =
-          'flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition';
-      }
-    }
-
-    // =========================================================================
-    // 5. ABA EXPLORAR OFERTAS (CATÁLOGO)
-    // =========================================================================
-    function renderizarFiltrosCatalogo() {
-      // Chips de Mercado
-      const mercados = ['Todos', ...MERCADOS_PADRAO];
-      const containerMercado = document.getElementById('filtros-mercado');
-      containerMercado.innerHTML = mercados
-        .map((m) => {
-          const ativo = state.filtroMercado === m;
-          const classes = ativo
-            ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
-          return `
-            <button
-              onclick="selecionarFiltroMercado('${escaparHTML(m).replace(/'/g, "\\'")}')"
-              class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${classes}"
-            >
-              ${escaparHTML(m)}
-            </button>
-          `;
-        })
-        .join('');
-
-      // Chips de Termo de Busca
-      const termos = ['Todos', ...state.termosUnicos];
-      const containerTermo = document.getElementById('filtros-termo');
-      containerTermo.innerHTML = termos
-        .map((t) => {
-          const ativo = state.filtroTermo === t;
-          const classes = ativo
-            ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
-          return `
-            <button
-              onclick="selecionarFiltroTermo('${escaparHTML(t).replace(/'/g, "\\'")}')"
-              class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${classes}"
-            >
-              ${t === 'Todos' ? 'Todas as categorias' : escaparHTML(capitalizarTermo(t))}
-            </button>
-          `;
-        })
-        .join('');
-    }
-
-    function selecionarFiltroMercado(mercado) {
-      state.filtroMercado = mercado;
-      renderizarFiltrosCatalogo();
-      aplicarFiltrosCatalogo();
-    }
-
-    function selecionarFiltroTermo(termo) {
-      state.filtroTermo = termo;
-      renderizarFiltrosCatalogo();
-      aplicarFiltrosCatalogo();
-    }
-
-    function limparBusca() {
-      document.getElementById('input-busca').value = '';
-      aplicarFiltrosCatalogo();
-    }
-
-    function resetarFiltrosCatalogo() {
-      state.filtroMercado = 'Todos';
-      state.filtroTermo = 'Todos';
-      document.getElementById('input-busca').value = '';
-      document.getElementById('select-ordenacao').value = 'preco_asc';
-      renderizarFiltrosCatalogo();
-      aplicarFiltrosCatalogo();
-    }
-
-    function aplicarFiltrosCatalogo() {
-      const buscaInput = document.getElementById('input-busca');
-      const btnLimparBusca = document.getElementById('btn-limpar-busca');
-      const selectOrdenacao = document.getElementById('select-ordenacao');
-
-      state.busca = buscaInput.value.trim().toLowerCase();
-      state.ordenacao = selectOrdenacao.value;
-
-      btnLimparBusca.classList.toggle('hidden', state.busca === '');
-
-      let filtrados = state.produtos.filter((p) => {
-        if (state.filtroMercado !== 'Todos' && p.mercado !== state.filtroMercado) return false;
-        if (state.filtroTermo !== 'Todos' && p.termo_busca !== state.filtroTermo) return false;
-
-        if (state.busca) {
-          const texto = `${p.produto} ${p.marca} ${p.termo_busca} ${p.ean} ${p.mercado}`.toLowerCase();
-          if (!texto.includes(state.busca)) return false;
-        }
-        return true;
-      });
-
-      // Ordenação
-      if (state.ordenacao === 'preco_asc') {
-        filtrados.sort((a, b) => a.preco - b.preco);
-      } else if (state.ordenacao === 'desconto_desc') {
-        filtrados.sort((a, b) => b.desconto - a.desconto || a.preco - b.preco);
-      } else if (state.ordenacao === 'nome_asc') {
-        filtrados.sort((a, b) => a.produto.localeCompare(b.produto, 'pt-BR'));
-      }
-
-      // Atualizar contador e botão reset
-      const temFiltroAtivo =
-        state.filtroMercado !== 'Todos' || state.filtroTermo !== 'Todos' || state.busca !== '';
-      document.getElementById('btn-reset-filtros').classList.toggle('hidden', !temFiltroAtivo);
-      document.getElementById('catalogo-contador').textContent = `Exibindo ${filtrados.length} ${
-        filtrados.length === 1 ? 'oferta' : 'ofertas'
-      }`;
-
-      const grid = document.getElementById('grid-produtos');
-      const vazio = document.getElementById('catalogo-vazio');
-
-      if (filtrados.length === 0) {
-        grid.innerHTML = '';
-        vazio.classList.remove('hidden');
-        lucide.createIcons({ nodes: [vazio] });
-        return;
-      }
-
-      vazio.classList.add('hidden');
-
-      grid.innerHTML = filtrados
-        .map((p) => {
-          const estilo = obterEstiloMercado(p.mercado);
-          const temDesconto = p.desconto > 0;
-          const jaNaLista = state.lista.some(
-            (item) => item.tipo === 'especifico' && item.produtoId === p.id
-          );
-
-          return `
-            <article class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 transition group">
-              <div>
-                <!-- Topo: Imagem + Selo Desconto + Badge Mercado -->
-                <div class="relative h-40 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden mb-3 p-3">
-                  ${
-                    p.imagem_url
-                      ? `<img
-                          src="${escaparHTML(p.imagem_url)}"
-                          alt="${escaparHTML(p.produto)}"
-                          loading="lazy"
-                          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                          class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
-                        />
-                        <div class="hidden flex-col items-center justify-center text-slate-300">
-                          <i data-lucide="shopping-bag" class="w-10 h-10"></i>
-                        </div>`
-                      : `<div class="flex flex-col items-center justify-center text-slate-300">
-                          <i data-lucide="shopping-bag" class="w-10 h-10"></i>
-                        </div>`
-                  }
-
-                  <!-- Badge Mercado -->
-                  <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-xs ${estilo.badge}">
-                    ${escaparHTML(p.mercado)}
-                  </span>
-
-                  <!-- Selo de Desconto -->
-                  ${
-                    temDesconto
-                      ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shadow-xs">
-                          -${p.desconto}%
-                        </span>`
-                      : ''
-                  }
-                </div>
-
-                <!-- Marca e Categoria -->
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 truncate">
-                    ${escaparHTML(p.marca || 'Marca não informada')}
-                  </span>
-                  ${
-                    p.termo_busca
-                      ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 shrink-0">
-                          ${escaparHTML(p.termo_busca)}
-                        </span>`
-                      : ''
-                  }
-                </div>
-
-                <!-- Nome do Produto -->
-                <h3 class="text-sm font-bold text-slate-900 line-clamp-2 min-h-[2.5rem] leading-snug" title="${escaparHTML(p.produto)}">
-                  ${escaparHTML(p.produto)}
-                </h3>
-              </div>
-
-              <!-- Rodapé do Card: Preço + Ações -->
-              <div class="mt-4 pt-3 border-t border-slate-100">
-                <div class="flex items-end justify-between gap-2 mb-3">
-                  <div>
-                    ${
-                      temDesconto
-                        ? `<p class="text-xs text-slate-400 line-through">${formatarMoeda(p.preco_normal)}</p>`
-                        : `<p class="text-xs text-transparent select-none">-</p>`
-                    }
-                    <p class="text-xl font-extrabold text-emerald-700 leading-none">
-                      ${formatarMoeda(p.preco)}
-                    </p>
-                  </div>
-
-                  ${
-                    p.link_produto
-                      ? `<a
-                          href="${escaparHTML(p.link_produto)}"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-emerald-600 transition"
-                        >
-                          <span>Ver no site</span>
-                          <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>`
-                      : ''
-                  }
-                </div>
-
-                <button
-                  onclick="adicionarProdutoEspecificoALista(${p.id})"
-                  class="w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 ${
-                    jaNaLista
-                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
-                  }"
-                >
-                  <i data-lucide="${jaNaLista ? 'check' : 'plus'}" class="w-4 h-4"></i>
-                  <span>${jaNaLista ? 'Adicionado (+1)' : 'Adicionar à Lista'}</span>
-                </button>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-
-      lucide.createIcons({ nodes: [grid] });
-    }
-
-    // =========================================================================
-    // 6. GERENCIAMENTO DA LISTA DE COMPRAS (LOCALSTORAGE)
-    // =========================================================================
-    function carregarListaStorage() {
-      try {
-        const salvo = localStorage.getItem(STORAGE_KEY_LISTA);
-        if (salvo) {
-          const parsed = JSON.parse(salvo);
-          if (Array.isArray(parsed)) {
-            state.lista = parsed;
-          }
-        }
-      } catch (e) {
-        console.warn('Não foi possível ler o localStorage:', e);
-        state.lista = [];
-      }
-      atualizarContadorLista();
-    }
-
-    function salvarListaStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY_LISTA, JSON.stringify(state.lista));
-      } catch (e) {
-        console.warn('Não foi possível salvar no localStorage:', e);
-      }
-      atualizarContadorLista();
-    }
-
-    function atualizarContadorLista() {
-      const totalItens = state.lista.reduce((acc, item) => acc + (item.quantidade || 1), 0);
-      document.getElementById('badge-lista-count').textContent = totalItens;
-    }
-
-    function renderizarControlesTermosRapidos() {
-      const select = document.getElementById('select-termo-rapido');
-      const chips = document.getElementById('chips-termos-rapidos');
-
-      select.innerHTML =
-        '<option value="">Selecione um item...</option>' +
-        state.termosUnicos
-          .map((t) => `<option value="${escaparHTML(t)}">${escaparHTML(capitalizarTermo(t))}</option>`)
-          .join('');
-
-      chips.innerHTML = state.termosUnicos
-        .slice(0, 8)
-        .map(
-          (t) => `
-          <button
-            onclick="adicionarItemGenericoALista('${escaparHTML(t).replace(/'/g, "\\'")}')"
-            class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 text-xs font-medium transition"
-          >
-            + ${escaparHTML(capitalizarTermo(t))}
-          </button>
-        `
-        )
-        .join('');
-    }
-
-    function adicionarTermoDoSelect() {
-      const select = document.getElementById('select-termo-rapido');
-      const termo = select.value;
-      if (!termo) return;
-      adicionarItemGenericoALista(termo);
-      select.value = '';
-    }
-
-    function adicionarItemGenericoALista(termo) {
-      const existente = state.lista.find(
-        (item) => item.tipo === 'generico' && item.termo_busca === termo
-      );
-      if (existente) {
-        existente.quantidade += 1;
-      } else {
-        state.lista.push({
-          uid: `gen_${termo}_${Date.now()}`,
-          tipo: 'generico',
-          nome: capitalizarTermo(termo),
-          termo_busca: termo,
-          ean: '',
-          quantidade: 1,
-        });
-      }
-      salvarListaStorage();
-      renderizarListaEComparacao();
-      mostrarToast(`"${capitalizarTermo(termo)}" adicionado à lista!`);
-    }
-
-    function adicionarProdutoEspecificoALista(produtoId) {
-      const prod = state.produtos.find((p) => p.id === produtoId);
-      if (!prod) return;
-
-      const existente = state.lista.find(
-        (item) =>
-          item.tipo === 'especifico' &&
-          ((prod.ean && item.ean === prod.ean) || item.produtoId === prod.id)
-      );
-
-      if (existente) {
-        existente.quantidade += 1;
-      } else {
-        state.lista.push({
-          uid: `esp_${prod.id}_${Date.now()}`,
-          tipo: 'especifico',
-          produtoId: prod.id,
-          nome: prod.produto,
-          marca: prod.marca,
-          termo_busca: prod.termo_busca,
-          ean: prod.ean,
-          imagem_url: prod.imagem_url,
-          quantidade: 1,
-        });
-      }
-
-      salvarListaStorage();
-      renderizarListaEComparacao();
-      aplicarFiltrosCatalogo();
-      mostrarToast(`"${prod.produto}" adicionado à lista!`);
-    }
-
-    function montarCestaBasica() {
-      if (state.termosUnicos.length === 0) {
-        mostrarToast('Nenhuma categoria encontrada no banco de dados.', 'info');
-        return;
-      }
-
-      let adicionados = 0;
-      state.termosUnicos.forEach((termo) => {
-        const jaExiste = state.lista.some(
-          (item) => item.tipo === 'generico' && item.termo_busca === termo
-        );
-        if (!jaExiste) {
-          state.lista.push({
-            uid: `gen_${termo}_${Date.now()}_${Math.random()}`,
-            tipo: 'generico',
-            nome: capitalizarTermo(termo),
-            termo_busca: termo,
-            ean: '',
-            quantidade: 1,
-          });
-          adicionados++;
-        }
-      });
-
-      salvarListaStorage();
-      renderizarListaEComparacao();
-      mostrarToast(
-        adicionados > 0
-          ? `Cesta básica montada com ${adicionados} itens!`
-          : 'Todos os itens da cesta básica já estão na sua lista.'
-      );
-    }
-
-    function alterarQuantidade(uid, delta) {
-      const item = state.lista.find((i) => i.uid === uid);
-      if (!item) return;
-      item.quantidade += delta;
-      if (item.quantidade <= 0) {
-        state.lista = state.lista.filter((i) => i.uid !== uid);
-      }
-      salvarListaStorage();
-      renderizarListaEComparacao();
-      aplicarFiltrosCatalogo();
-    }
-
-    function removerItemLista(uid) {
-      state.lista = state.lista.filter((i) => i.uid !== uid);
-      salvarListaStorage();
-      renderizarListaEComparacao();
-      aplicarFiltrosCatalogo();
-    }
-
-    function limparLista() {
-      state.lista = [];
-      salvarListaStorage();
-      renderizarListaEComparacao();
-      aplicarFiltrosCatalogo();
-      mostrarToast('Lista de compras limpa.');
-    }
-
-    function toggleExpandirMercado(mercado) {
-      state.mercadosExpandidos[mercado] = !state.mercadosExpandidos[mercado];
-      renderizarListaEComparacao();
-    }
-
-    // =========================================================================
-    // 7. MOTOR DE COMPARAÇÃO INTELIGENTE
-    // =========================================================================
-    function calcularComparacao() {
-      const resultadosPorMercado = MERCADOS_PADRAO.map((mercado) => {
-        const produtosDoMercado = state.produtos.filter((p) => p.mercado === mercado);
-        let total = 0;
-        let encontrados = 0;
-        const detalhes = [];
-
-        for (const itemLista of state.lista) {
-          let produtoMatch = null;
-          let statusMatch = 'indisponivel'; // 'exato' | 'generico' | 'similar' | 'indisponivel'
-
-          if (itemLista.tipo === 'generico') {
-            // Busca o mais barato do mesmo termo_busca neste mercado
-            const candidatos = produtosDoMercado
-              .filter((p) => p.termo_busca === itemLista.termo_busca)
-              .sort((a, b) => a.preco - b.preco);
-            if (candidatos.length > 0) {
-              produtoMatch = candidatos[0];
-              statusMatch = 'generico';
-            }
-          } else {
-            // Produto específico: 1) Tenta mesmo EAN
-            if (itemLista.ean) {
-              const porEan = produtosDoMercado
-                .filter((p) => p.ean && p.ean === itemLista.ean)
-                .sort((a, b) => a.preco - b.preco);
-              if (porEan.length > 0) {
-                produtoMatch = porEan[0];
-                statusMatch = 'exato';
-              }
-            }
-            // 2) Se não encontrou por EAN, tenta o mesmo nome exato no mercado
-            if (!produtoMatch) {
-              const porNome = produtosDoMercado
-                .filter((p) => p.produto.toLowerCase() === itemLista.nome.toLowerCase())
-                .sort((a, b) => a.preco - b.preco);
-              if (porNome.length > 0) {
-                produtoMatch = porNome[0];
-                statusMatch = 'exato';
-              }
-            }
-            // 3) Fallback: mais barato do mesmo termo_busca ("Similar mais barato")
-            if (!produtoMatch && itemLista.termo_busca) {
-              const similares = produtosDoMercado
-                .filter((p) => p.termo_busca === itemLista.termo_busca)
-                .sort((a, b) => a.preco - b.preco);
-              if (similares.length > 0) {
-                produtoMatch = similares[0];
-                statusMatch = 'similar';
-              }
-            }
-          }
-
-          if (produtoMatch) {
-            encontrados += 1;
-            const subtotal = produtoMatch.preco * itemLista.quantidade;
-            total += subtotal;
-            detalhes.push({
-              itemLista,
-              produtoMatch,
-              statusMatch,
-              subtotal,
-            });
-          } else {
-            detalhes.push({
-              itemLista,
-              produtoMatch: null,
-              statusMatch: 'indisponivel',
-              subtotal: 0,
-            });
-          }
-        }
-
-        return {
-          mercado,
-          total,
-          encontrados,
-          totalLista: state.lista.length,
-          completo: encontrados === state.lista.length && state.lista.length > 0,
-          detalhes,
-        };
-      });
-
-      // Ordena: primeiro quem tem mais itens encontrados, depois menor preço total
-      resultadosPorMercado.sort((a, b) => {
-        if (b.encontrados !== a.encontrados) return b.encontrados - a.encontrados;
-        return a.total - b.total;
-      });
-
-      // Calcula Cesta Mista (menor preço absoluto de cada item entre todos os mercados)
-      let totalCestaMista = 0;
-      let encontradosMista = 0;
-
-      for (const itemLista of state.lista) {
-        let melhorPreco = Infinity;
-        for (const res of resultadosPorMercado) {
-          const det = res.detalhes.find((d) => d.itemLista.uid === itemLista.uid);
-          if (det && det.produtoMatch && det.subtotal < melhorPreco) {
-            melhorPreco = det.subtotal;
-          }
-        }
-        if (melhorPreco < Infinity) {
-          totalCestaMista += melhorPreco;
-          encontradosMista += 1;
-        }
-      }
-
-      return {
-        resultadosPorMercado,
-        totalCestaMista,
-        encontradosMista,
-      };
-    }
-
-    function renderizarListaEComparacao() {
-      const listaContainer = document.getElementById('lista-itens-container');
-      const btnLimpar = document.getElementById('btn-limpar-lista');
-      const compVazia = document.getElementById('comparacao-vazia');
-      const compResultados = document.getElementById('comparacao-resultados');
-
-      btnLimpar.classList.toggle('hidden', state.lista.length === 0);
-
-      // Renderizar itens da lista
-      if (state.lista.length === 0) {
-        listaContainer.innerHTML = `
-          <div class="py-6 text-center text-sm text-slate-400">
-            Nenhum item adicionado ainda.
-          </div>
-        `;
-        compVazia.classList.remove('hidden');
-        compResultados.classList.add('hidden');
-        lucide.createIcons();
-        return;
-      }
-
-      listaContainer.innerHTML = state.lista
-        .map(
-          (item) => `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
-                  item.tipo === 'generico'
-                    ? 'bg-emerald-100 text-emerald-700'
-                    : 'bg-blue-100 text-blue-700'
-                }">
-                  ${item.tipo === 'generico' ? 'Categoria' : 'Marca'}
-                </span>
-                <p class="text-sm font-semibold text-slate-800 truncate" title="${escaparHTML(item.nome)}">
-                  ${escaparHTML(item.nome)}
-                </p>
-              </div>
-              ${
-                item.tipo === 'especifico' && item.marca
-                  ? `<p class="text-xs text-slate-400 mt-0.5 truncate">${escaparHTML(item.marca)}</p>`
-                  : `<p class="text-xs text-slate-400 mt-0.5">Menor preço disponível em cada mercado</p>`
-              }
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                onclick="alterarQuantidade('${item.uid}', -1)"
-                class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition"
-                aria-label="Diminuir quantidade"
-              >
-                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
-              </button>
-              <span class="w-6 text-center text-sm font-bold text-slate-800">${item.quantidade}</span>
-              <button
-                onclick="alterarQuantidade('${item.uid}', 1)"
-                class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition"
-                aria-label="Aumentar quantidade"
-              >
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              </button>
-              <button
-                onclick="removerItemLista('${item.uid}')"
-                class="ml-1 w-7 h-7 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition"
-                aria-label="Remover item"
-              >
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </div>
-        `
-        )
-        .join('');
-
-      // Calcular e renderizar comparação
-      compVazia.classList.add('hidden');
-      compResultados.classList.remove('hidden');
-
-      const { resultadosPorMercado, totalCestaMista, encontradosMista } = calcularComparacao();
-      const vencedor = resultadosPorMercado[0];
-
-      // Compara o vencedor com o mercado mais caro que tenha a mesma quantidade de itens encontrados
-      const comparaveis = resultadosPorMercado.filter(
-        (r) => r.encontrados === vencedor.encontrados && r.encontrados > 0
-      );
-      const maisCaro = comparaveis.length > 1 ? comparaveis[comparaveis.length - 1] : null;
-      const economia = maisCaro ? maisCaro.total - vencedor.total : 0;
-
-      // Renderizar Card Vencedor
-      const estiloVencedor = obterEstiloMercado(vencedor.mercado);
-      document.getElementById('card-vencedor').innerHTML = `
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
-            <i data-lucide="trophy" class="w-4 h-4"></i>
-            Melhor Opção
-          </span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${estiloVencedor.badge}">
-            ${escaparHTML(vencedor.mercado)}
-          </span>
-        </div>
-        <p class="text-3xl font-extrabold text-slate-900 mt-1">${formatarMoeda(vencedor.total)}</p>
-        <p class="text-xs text-slate-500 mt-1">
-          ${vencedor.encontrados} de ${vencedor.totalLista} itens encontrados
-        </p>
-        ${
-          economia > 0
-            ? `<div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
-                <span>Economia de ${formatarMoeda(economia)} vs ${escaparHTML(maisCaro.mercado)}</span>
-              </div>`
-            : `<div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-medium">
-                <span>Melhor preço único encontrado</span>
-              </div>`
-        }
-      `;
-
-      // Renderizar Card Cesta Mista
-      const economiaMista = vencedor.total > totalCestaMista ? vencedor.total - totalCestaMista : 0;
-      document.getElementById('card-cesta-mista').innerHTML = `
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500">
-            <i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i>
-            Cesta Mista (Economia Máxima)
-          </span>
-        </div>
-        <p class="text-3xl font-extrabold text-slate-900 mt-1">${formatarMoeda(totalCestaMista)}</p>
-        <p class="text-xs text-slate-500 mt-1">
-          Comprando cada item no mercado onde está mais barato (${encontradosMista}/${state.lista.length} itens)
-        </p>
-        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold">
-          <i data-lucide="piggy-bank" class="w-3.5 h-3.5 text-emerald-600"></i>
-          <span>${
-            economiaMista > 0
-              ? `Poupa mais ${formatarMoeda(economiaMista)} em relação ao ${escaparHTML(vencedor.mercado)}`
-              : `O ${escaparHTML(vencedor.mercado)} já tem o menor preço geral!`
-          }</span>
-        </div>
-      `;
-
-      // Renderizar Ranking Detalhado
-      const rankingContainer = document.getElementById('ranking-mercados-container');
-      rankingContainer.innerHTML = resultadosPorMercado
-        .map((res, idx) => {
-          const estilo = obterEstiloMercado(res.mercado);
-          // Deixa o vencedor expandido por padrão se o usuário ainda não clicou
-          const expandido =
-            state.mercadosExpandidos[res.mercado] !== undefined
-              ? state.mercadosExpandidos[res.mercado]
-              : idx === 0;
-
-          return `
-            <div class="bg-white border ${idx === 0 ? 'border-emerald-300' : 'border-slate-200'} rounded-2xl overflow-hidden shadow-xs">
-              <button
-                onclick="toggleExpandirMercado('${escaparHTML(res.mercado).replace(/'/g, "\\'")}')"
-                class="w-full px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition text-left"
-              >
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
-                    idx === 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
-                  }">
-                    ${idx + 1}º
-                  </span>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${estilo.badge}">
-                        ${escaparHTML(res.mercado)}
-                      </span>
-                      <span class="text-xs font-medium ${
-                        res.completo ? 'text-emerald-600' : 'text-amber-600'
-                      }">
-                        ${res.encontrados}/${res.totalLista} itens
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-3 shrink-0">
-                  <div class="text-right">
-                    <p class="text-lg font-extrabold text-slate-900">${formatarMoeda(res.total)}</p>
-                  </div>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform ${
-                    expandido ? 'rotate-180' : ''
-                  }"></i>
-                </div>
-              </button>
-
-              ${
-                expandido
-                  ? `<div class="border-t border-slate-100 bg-slate-50/60 px-5 py-3 divide-y divide-slate-100">
-                      ${res.detalhes
-                        .map((det) => {
-                          if (!det.produtoMatch) {
-                            return `
-                              <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
-                                <div>
-                                  <p class="font-semibold text-slate-500">${escaparHTML(det.itemLista.nome)} (x${det.itemLista.quantidade})</p>
-                                  <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-red-50 text-red-600 font-semibold text-[10px]">
-                                    Indisponível neste mercado
-                                  </span>
-                                </div>
-                                <span class="font-semibold text-slate-400">—</span>
-                              </div>
-                            `;
-                          }
-
-                          const badgeStatus =
-                            det.statusMatch === 'similar'
-                              ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-[10px]">Similar mais barato</span>`
-                              : det.statusMatch === 'exato'
-                              ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Produto exato</span>`
-                              : `<span class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-600 font-semibold text-[10px]">Menor preço</span>`;
-
-                          return `
-                            <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
-                              <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                  ${badgeStatus}
-                                  <p class="font-semibold text-slate-800 truncate" title="${escaparHTML(det.produtoMatch.produto)}">
-                                    ${escaparHTML(det.produtoMatch.produto)}
-                                  </p>
-                                </div>
-                                <p class="text-slate-500 mt-0.5">
-                                  ${escaparHTML(det.produtoMatch.marca || 'Sem marca')} • ${formatarMoeda(det.produtoMatch.preco)} un. × ${det.itemLista.quantidade}
-                                </p>
-                              </div>
-                              <div class="text-right shrink-0">
-                                <p class="font-bold text-slate-900">${formatarMoeda(det.subtotal)}</p>
-                              </div>
-                            </div>
-                          `;
-                        })
-                        .join('')}
-                    </div>`
-                  : ''
-              }
-            </div>
-          `;
-        })
-        .join('');
-
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // 8. INICIALIZAÇÃO
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      carregarListaStorage();
-      carregarDadosSupabase();
-    });
-  </script>
-</body>
-</html>
+        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-3
