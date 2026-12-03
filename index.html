@@ -761,8 +761,8 @@
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    const SUPABASE_ENDPOINT =
-      'https://ceshzikdpujrpngjyjcm.supabase.co/rest/v1/precos_joinville?select=*&order=coletado_em.desc&limit=2000';
+    const SUPABASE_BASE_URL =
+      'https://ceshzikdpujrpngjyjcm.supabase.co/rest/v1/precos_joinville';
     const SUPABASE_KEY = 'sb_publishable_SouCTuFqj0NaFnjqBtbdYA_kfa-F-2S';
     const STORAGE_KEY_LISTA = 'economizaja_joinville_lista_v1';
 
@@ -781,15 +781,17 @@
       'Bistek': { lat: -26.2719, lon: -48.8318, bairro: 'Iririú / Joinville' },
       'Cooper': { lat: -26.3324, lon: -48.8428, bairro: 'América / Anita Garibaldi' },
       "Sam's Club": { lat: -26.2912, lon: -48.8265, bairro: 'Atiradores / Joinville' },
+      'Angeloni': { lat: -26.3135, lon: -48.8465, bairro: 'Anita Garibaldi / Joinville' },
     };
 
-    const MERCADOS_PADRAO = ['Giassi', 'Bistek', 'Cooper', "Sam's Club"];
+    const MERCADOS_PADRAO = ['Giassi', 'Bistek', 'Cooper', "Sam's Club", 'Angeloni'];
 
     const ESTILOS_MERCADO = {
       'Giassi': { badge: 'bg-blue-600 text-white' },
       'Bistek': { badge: 'bg-red-600 text-white' },
       'Cooper': { badge: 'bg-green-600 text-white' },
       "Sam's Club": { badge: 'bg-indigo-600 text-white' },
+      'Angeloni': { badge: 'bg-orange-600 text-white' },
     };
 
     const METODOS_INFO = {
@@ -869,7 +871,6 @@
       const termoNorm = normalizarTexto(termoFiltro);
       const alvoNorm = normalizarTexto(`${produto.produto || ''} ${produto.marca || ''}`);
 
-      // Ignora termos de volume/peso ou conectores muito curtos na verificação textual do título
       const ignorar = new Set(['de', 'da', 'do', 'com', 'em', 'para', 'tipo', '1l', '1kg', '5kg', '500g', '900ml']);
       const palavras = termoNorm
         .split(/\s+/)
@@ -1118,6 +1119,28 @@
       return { valor: infoRota.valor, valorRota: infoRota.valor, detalhe: infoRota.detalhe };
     }
 
+    async function buscarLoteMercado(mercado) {
+      const params = new URLSearchParams({
+        select: '*',
+        mercado: `eq.${mercado}`,
+        order: 'coletado_em.desc,id.desc',
+        limit: '1500',
+      });
+      const resposta = await fetch(`${SUPABASE_BASE_URL}?${params.toString()}`, {
+        method: 'GET',
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+        },
+      });
+      if (!resposta.ok) {
+        throw new Error(`Erro HTTP ${resposta.status} ao consultar ${mercado}.`);
+      }
+      const data = await resposta.json();
+      return Array.isArray(data) ? data : [];
+    }
+
     async function carregarDadosSupabase() {
       const stateLoading = document.getElementById('state-loading');
       const stateError = document.getElementById('state-error');
@@ -1138,20 +1161,11 @@
       }
 
       try {
-        const resposta = await fetch(SUPABASE_ENDPOINT, {
-          method: 'GET',
-          headers: {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
-            'Content-Type': 'application/json',
-          },
-        });
+        const lotesPorMercado = await Promise.all(
+          MERCADOS_PADRAO.map((mercado) => buscarLoteMercado(mercado).catch(() => []))
+        );
+        const dadosBrutos = lotesPorMercado.flat();
 
-        if (!resposta.ok) {
-          throw new Error(`Erro HTTP ${resposta.status} ao consultar o Supabase.`);
-        }
-
-        const dadosBrutos = await resposta.json();
         if (!Array.isArray(dadosBrutos) || dadosBrutos.length === 0) {
           throw new Error('A tabela precos_joinville está vazia no momento. Execute o script de coleta para popular as ofertas.');
         }
